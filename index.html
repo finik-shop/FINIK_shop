@@ -180,6 +180,19 @@
       box-shadow: 0 0 12px var(--accent-glow);
     }
 
+    .reader-bottom {
+      width: 100%;
+      max-width: 720px;
+      margin: 22px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .btn {
       background: linear-gradient(135deg, var(--accent), #e03472);
       color: #fff;
@@ -199,9 +212,10 @@
     }
 
     .btn:disabled {
-      opacity: 0.55;
+      opacity: 0.4;
       cursor: not-allowed;
       transform: none;
+      box-shadow: none;
     }
 
     .btn.secondary {
@@ -361,6 +375,10 @@
       </div>
       <div class="reader-top-line"></div>
       <div class="pages" id="pagesList"></div>
+      <div class="reader-bottom">
+        <button class="btn secondary" id="prevChapterBtn" onclick="openAdjacentChapter(-1)">Прошлая глава</button>
+        <button class="btn" id="nextChapterBtn" onclick="openAdjacentChapter(1)">Перейти до следующей главы</button>
+      </div>
     </div>
 
     <!-- Вход в админку -->
@@ -414,6 +432,7 @@
     const TOKEN_STORAGE_KEY = "manxva_gh_token";
 
     let chapters = [];
+    let currentChapterIndex = -1;
     let chaptersFileSha = null;
 
     window.toggleMenu = () => {
@@ -448,9 +467,19 @@
       });
     }
 
+    function updateNavButtons() {
+      const prevBtn = document.getElementById("prevChapterBtn");
+      const nextBtn = document.getElementById("nextChapterBtn");
+      prevBtn.disabled = currentChapterIndex <= 0;
+      nextBtn.disabled = currentChapterIndex < 0 || currentChapterIndex >= chapters.length - 1;
+    }
+
     window.openChapter = (id) => {
-      const ch = chapters.find((item) => item.id === id);
-      if (!ch) return;
+      const idx = chapters.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+      currentChapterIndex = idx;
+      const ch = chapters[idx];
+
       hideAllViews();
       document.getElementById("readerView").style.display = "block";
       document.getElementById("readerTitle").textContent =
@@ -461,14 +490,23 @@
 
       const pagesEl = document.getElementById("pagesList");
       pagesEl.innerHTML = "";
-      list.forEach((url, idx) => {
+      list.forEach((url, pageIdx) => {
         const img = document.createElement("img");
         img.src = url;
-        img.alt = `Страница ${idx + 1}`;
+        img.alt = `Страница ${pageIdx + 1}`;
         img.decoding = "sync";
         pagesEl.appendChild(img);
       });
+
+      updateNavButtons();
       window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.openAdjacentChapter = (delta) => {
+      const targetIdx = currentChapterIndex + delta;
+      if (targetIdx >= 0 && targetIdx < chapters.length) {
+        openChapter(chapters[targetIdx].id);
+      }
     };
 
     window.openAdminLogin = () => {
