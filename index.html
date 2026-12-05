@@ -301,7 +301,7 @@
       color: var(--text-muted);
     }
 
-    /* Empty state */
+    /* Empty / Loading state */
     .empty-box {
       background: var(--surface);
       border: 1px dashed var(--border-strong);
@@ -329,7 +329,7 @@
 
     .empty-box p {
       margin: 0 auto;
-      max-width: 340px;
+      max-width: 360px;
       font-size: 13.5px;
       color: var(--text-muted);
     }
@@ -526,6 +526,17 @@
       color: var(--text-muted);
     }
 
+    .upload-status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: #f9a8d4;
+      display: none;
+    }
+
     /* Preview thumbnails in Admin */
     .thumbs-list {
       display: grid;
@@ -662,6 +673,8 @@
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 300;
+      max-width: 92vw;
+      text-align: center;
     }
 
     .toast.show {
@@ -702,7 +715,13 @@
       <p class="subtitle">Выберите главу из списка, чтобы открыть вертикальную ленту страниц.</p>
       <div class="stats-pill">Доступно глав: <strong id="chapterCountLabel">0</strong></div>
 
-      <div id="chaptersContainer"></div>
+      <div id="chaptersContainer">
+        <div class="empty-box">
+          <div class="empty-icon">⏳</div>
+          <h2>Загрузка глав...</h2>
+          <p>Подключаемся к облаку и проверяем доступные главы.</p>
+        </div>
+      </div>
     </section>
 
     <!-- READER VIEW -->
@@ -743,7 +762,7 @@
         </div>
 
         <div class="form-group">
-          <label>Картинки главы (до 1000 штук — сохраняются строго в порядке выбора)</label>
+          <label>Картинки главы (до 1000 штук — сохраняются в облако строго в порядке выбора)</label>
           <div class="upload-zone" id="uploadZone">
             <strong style="color:#f9a8d4;">+ Нажмите, чтобы выбрать фото</strong>
             <p>Можно выделить сразу много изображений (PNG, JPG, WEBP)</p>
@@ -752,20 +771,22 @@
         </div>
 
         <div style="display:flex; align-items:center; justify-content:space-between; font-size:13px; color:var(--text-muted); margin-top:8px;">
-          <span>Загружено страниц: <strong id="draftCountLabel" style="color:var(--text);">0</strong> / 1000</span>
+          <span>Выбрано страниц: <strong id="draftCountLabel" style="color:var(--text);">0</strong> / 1000</span>
           <button class="btn" id="clearDraftPagesBtn" type="button" style="padding:5px 10px; font-size:12px;">Очистить фото</button>
         </div>
+
+        <div class="upload-status" id="uploadStatus"></div>
 
         <div class="thumbs-list" id="draftThumbsList"></div>
 
         <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="saveChapterBtn" type="button">Сохранить главу</button>
+          <button class="btn btn-primary" id="saveChapterBtn" type="button">Опубликовать главу для всех</button>
           <button class="btn" id="cancelEditBtn" type="button" style="display:none;">Отменить редактирование</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>Сохранённые главы</h2>
+        <h2>Опубликованные главы (видят все читатели)</h2>
         <div id="adminChaptersList"></div>
       </div>
     </section>
@@ -787,20 +808,50 @@
 
   <div class="toast" id="toast"></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      doc,
+      setDoc,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL,
+      deleteObject
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAhJgtG453ISseXXQKhkQL68rSZaeIyTF8",
+      authDomain: "manfva-915af.firebaseapp.com",
+      projectId: "manfva-915af",
+      storageBucket: "manfva-915af.firebasestorage.app",
+      messagingSenderId: "532612411491",
+      appId: "1:532612411491:web:ec59ceec8837e19a37c856",
+      measurementId: "G-EFFVN4L4VW"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
     const ADMIN_CODE = "ROZA88";
     const MAX_PAGES = 1000;
-    const DB_NAME = "LyubofManhwaDB_v1";
-    const STORE_NAME = "chapters";
+    const COLLECTION_NAME = "chapters";
 
-    let db = null;
     let chapters = [];
     let isAdminUnlocked = false;
     let currentChapterId = null;
     let editingChapterId = null;
-    let draftPages = []; // { id, blob, url }
+    let isSaving = false;
+    // draftPages item: { id, file?: File, url: string, storagePath?: string }
+    let draftPages = [];
 
-    // Elements
     const homeView = document.getElementById("homeView");
     const readerView = document.getElementById("readerView");
     const adminView = document.getElementById("adminView");
@@ -809,13 +860,24 @@
     const menuWrap = document.getElementById("menuWrap");
     const progressTrack = document.getElementById("progressTrack");
     const progressFill = document.getElementById("progressFill");
+    const uploadStatus = document.getElementById("uploadStatus");
 
     function showToast(text) {
       const toast = document.getElementById("toast");
       toast.textContent = text;
       toast.classList.add("show");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function setUploadStatus(text) {
+      if (!text) {
+        uploadStatus.style.display = "none";
+        uploadStatus.textContent = "";
+      } else {
+        uploadStatus.style.display = "block";
+        uploadStatus.textContent = text;
+      }
     }
 
     function normalizeCode(raw) {
@@ -824,92 +886,27 @@
         .toUpperCase();
     }
 
-    // IndexedDB setup with safe memory fallback
-    function openDB() {
-      return new Promise((resolve) => {
-        if (!("indexedDB" in window)) {
-          resolve(null);
-          return;
-        }
-        try {
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = (e) => {
-            const database = e.target.result;
-            if (!database.objectStoreNames.contains(STORE_NAME)) {
-              database.createObjectStore(STORE_NAME, { keyPath: "id" });
-            }
-          };
-          req.onsuccess = (e) => resolve(e.target.result);
-          req.onerror = () => resolve(null);
-        } catch {
-          resolve(null);
-        }
-      });
-    }
-
-    function saveChapterToDB(chapterRecord) {
-      return new Promise((resolve) => {
-        if (!db) {
-          resolve(false);
-          return;
-        }
-        try {
-          const tx = db.transaction(STORE_NAME, "readwrite");
-          const store = tx.objectStore(STORE_NAME);
-          store.put(chapterRecord);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => resolve(false);
-        } catch {
-          resolve(false);
-        }
-      });
-    }
-
-    function deleteChapterFromDB(id) {
-      return new Promise((resolve) => {
-        if (!db) {
-          resolve(false);
-          return;
-        }
-        try {
-          const tx = db.transaction(STORE_NAME, "readwrite");
-          tx.objectStore(STORE_NAME).delete(id);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => resolve(false);
-        } catch {
-          resolve(false);
-        }
-      });
-    }
-
-    function loadChaptersFromDB() {
-      return new Promise((resolve) => {
-        if (!db) {
-          resolve([]);
-          return;
-        }
-        try {
-          const tx = db.transaction(STORE_NAME, "readonly");
-          const req = tx.objectStore(STORE_NAME).getAll();
-          req.onsuccess = () => {
-            const list = (req.result || []).map((ch) => ({
-              id: ch.id,
-              number: Number(ch.number),
-              createdAt: ch.createdAt || Date.now(),
-              pages: (ch.blobs || []).map((blob, idx) => ({
-                id: `${ch.id}_${idx}`,
-                blob,
-                url: URL.createObjectURL(blob)
-              }))
-            }));
-            list.sort((a, b) => a.number - b.number);
-            resolve(list);
-          };
-          req.onerror = () => resolve([]);
-        } catch {
-          resolve([]);
-        }
-      });
+    // Load all chapters from Cloud Firestore
+    async function fetchChaptersFromCloud() {
+      try {
+        const snap = await getDocs(collection(db, COLLECTION_NAME));
+        const loaded = [];
+        snap.forEach((docSnap) => {
+          const data = docSnap.data();
+          loaded.push({
+            id: docSnap.id,
+            number: Number(data.number),
+            createdAt: data.createdAt || 0,
+            pages: Array.isArray(data.pages) ? data.pages : []
+          });
+        });
+        loaded.sort((a, b) => a.number - b.number);
+        chapters = loaded;
+      } catch (err) {
+        console.error("Firestore read error:", err);
+        showToast("Ошибка загрузки из Firebase: проверьте правила Firestore");
+        chapters = [];
+      }
     }
 
     // Navigation
@@ -933,7 +930,7 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    // Three dots menu logic
+    // Three dots menu
     function toggleMenu(forceState) {
       const next = typeof forceState === "boolean"
         ? forceState
@@ -965,7 +962,7 @@
       switchView("home");
     });
 
-    // Admin login flow
+    // Admin login
     document.getElementById("adminMenuBtn").addEventListener("click", () => {
       toggleMenu(false);
       if (isAdminUnlocked) {
@@ -1108,7 +1105,7 @@
     document.getElementById("prevChapBotBtn").addEventListener("click", () => navigateChapter(-1));
     document.getElementById("nextChapBotBtn").addEventListener("click", () => navigateChapter(1));
 
-    // Smooth GPU scroll progress bar
+    // GPU scroll progress bar
     let scrollTicking = false;
     function updateScrollProgress() {
       if (!readerView.classList.contains("active")) return;
@@ -1128,11 +1125,14 @@
       }
     }, { passive: true });
 
-    // Admin file handling (preserves exact selection order)
+    // File selection in Admin
     const uploadZone = document.getElementById("uploadZone");
     const fileInput = document.getElementById("fileInput");
 
-    uploadZone.addEventListener("click", () => fileInput.click());
+    uploadZone.addEventListener("click", () => {
+      if (isSaving) return;
+      fileInput.click();
+    });
 
     fileInput.addEventListener("change", (e) => {
       const selected = Array.from(e.target.files || []);
@@ -1151,7 +1151,7 @@
         if (!file.type.startsWith("image/")) continue;
         draftPages.push({
           id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${i}`,
-          blob: file,
+          file,
           url: URL.createObjectURL(file)
         });
       }
@@ -1185,18 +1185,19 @@
         `;
 
         card.querySelector('[data-act="up"]').addEventListener("click", () => {
-          if (idx === 0) return;
+          if (isSaving || idx === 0) return;
           [draftPages[idx - 1], draftPages[idx]] = [draftPages[idx], draftPages[idx - 1]];
           renderDraftThumbs();
         });
 
         card.querySelector('[data-act="down"]').addEventListener("click", () => {
-          if (idx === draftPages.length - 1) return;
+          if (isSaving || idx === draftPages.length - 1) return;
           [draftPages[idx + 1], draftPages[idx]] = [draftPages[idx], draftPages[idx + 1]];
           renderDraftThumbs();
         });
 
         card.querySelector('[data-act="del"]').addEventListener("click", () => {
+          if (isSaving) return;
           draftPages.splice(idx, 1);
           renderDraftThumbs();
         });
@@ -1206,6 +1207,7 @@
     }
 
     document.getElementById("clearDraftPagesBtn").addEventListener("click", () => {
+      if (isSaving) return;
       draftPages = [];
       renderDraftThumbs();
     });
@@ -1216,16 +1218,26 @@
       const nextNum = chapters.length > 0 ? Math.max(...chapters.map((c) => c.number)) + 1 : 1;
       document.getElementById("chapterNumberInput").value = nextNum;
       document.getElementById("formHeading").textContent = "Добавить новую главу";
-      document.getElementById("saveChapterBtn").textContent = "Сохранить главу";
+      document.getElementById("saveChapterBtn").textContent = "Опубликовать главу для всех";
       document.getElementById("cancelEditBtn").style.display = "none";
+      setUploadStatus("");
       renderDraftThumbs();
     }
 
-    document.getElementById("cancelEditBtn").addEventListener("click", resetDraftForm);
-    document.getElementById("exitAdminBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("cancelEditBtn").addEventListener("click", () => {
+      if (isSaving) return;
+      resetDraftForm();
+    });
 
-    // Save chapter
+    document.getElementById("exitAdminBtn").addEventListener("click", () => {
+      if (isSaving) return;
+      switchView("home");
+    });
+
+    // Save chapter to Firebase Storage + Firestore
     document.getElementById("saveChapterBtn").addEventListener("click", async () => {
+      if (isSaving) return;
+
       const numVal = parseInt(document.getElementById("chapterNumberInput").value, 10);
       if (!numVal || numVal < 1) {
         showToast("Укажите корректный номер главы");
@@ -1242,43 +1254,80 @@
         return;
       }
 
-      const id = editingChapterId || `chap_${Date.now()}`;
-      const blobs = draftPages.map((p) => p.blob);
-      const chapterObj = {
-        id,
-        number: numVal,
-        createdAt: Date.now(),
-        pages: draftPages.map((p, idx) => ({
-          id: `${id}_${idx}`,
-          blob: p.blob,
-          url: p.url
-        }))
-      };
+      isSaving = true;
+      const saveBtn = document.getElementById("saveChapterBtn");
+      saveBtn.disabled = true;
 
-      const existingIdx = chapters.findIndex((c) => c.id === id);
-      if (existingIdx !== -1) {
-        chapters[existingIdx] = chapterObj;
-      } else {
-        chapters.push(chapterObj);
+      const chapterId = editingChapterId || `chap_${Date.now()}`;
+      const uploadedPages = [];
+
+      try {
+        for (let i = 0; i < draftPages.length; i++) {
+          const item = draftPages[i];
+          setUploadStatus(`Загрузка страниц в облако: ${i + 1} из ${draftPages.length}...`);
+
+          if (item.file) {
+            const safeExt = (item.file.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "");
+            const storagePath = `chapters/${chapterId}/${String(i + 1).padStart(4, "0")}_${Date.now()}.${safeExt}`;
+            const storageRef = ref(storage, storagePath);
+            await uploadBytes(storageRef, item.file, { contentType: item.file.type || "image/jpeg" });
+            const downloadUrl = await getDownloadURL(storageRef);
+
+            uploadedPages.push({
+              url: downloadUrl,
+              storagePath
+            });
+          } else if (item.url) {
+            uploadedPages.push({
+              url: item.url,
+              storagePath: item.storagePath || ""
+            });
+          }
+        }
+
+        setUploadStatus("Сохранение главы в базу данных...");
+
+        // Delete removed old Storage files if editing
+        if (editingChapterId) {
+          const oldChapter = chapters.find((c) => c.id === editingChapterId);
+          if (oldChapter) {
+            const keptPaths = new Set(uploadedPages.map((p) => p.storagePath).filter(Boolean));
+            for (const oldPage of oldChapter.pages) {
+              if (oldPage.storagePath && !keptPaths.has(oldPage.storagePath)) {
+                try {
+                  await deleteObject(ref(storage, oldPage.storagePath));
+                } catch (_) {}
+              }
+            }
+          }
+        }
+
+        const chapterPayload = {
+          number: numVal,
+          createdAt: Date.now(),
+          pages: uploadedPages
+        };
+
+        await setDoc(doc(db, COLLECTION_NAME, chapterId), chapterPayload);
+
+        await fetchChaptersFromCloud();
+        showToast(`Глава ${numVal} опубликована и видна всем читателям!`);
+        resetDraftForm();
+        renderAdminChapters();
+      } catch (err) {
+        console.error("Firebase upload error:", err);
+        setUploadStatus(`Ошибка: ${err.message || "проверьте правила Storage и Firestore в Firebase"}`);
+        showToast("Не удалось сохранить главу в Firebase");
+      } finally {
+        isSaving = false;
+        saveBtn.disabled = false;
       }
-      chapters.sort((a, b) => a.number - b.number);
-
-      await saveChapterToDB({
-        id: chapterObj.id,
-        number: chapterObj.number,
-        createdAt: chapterObj.createdAt,
-        blobs
-      });
-
-      showToast(`Глава ${numVal} сохранена`);
-      resetDraftForm();
-      renderAdminChapters();
     });
 
     function renderAdminChapters() {
       const container = document.getElementById("adminChaptersList");
       if (chapters.length === 0) {
-        container.innerHTML = `<p style="color:var(--text-muted); font-size:13.5px; margin:0;">Пока нет добавленных глав.</p>`;
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:13.5px; margin:0;">Пока нет опубликованных глав.</p>`;
         return;
       }
 
@@ -1298,32 +1347,53 @@
         `;
 
         row.querySelector('[data-act="edit"]').addEventListener("click", () => {
+          if (isSaving) return;
           editingChapterId = ch.id;
           document.getElementById("chapterNumberInput").value = ch.number;
           document.getElementById("formHeading").textContent = `Редактирование: Глава ${ch.number}`;
           document.getElementById("saveChapterBtn").textContent = "Сохранить изменения";
           document.getElementById("cancelEditBtn").style.display = "inline-flex";
-          draftPages = ch.pages.map((p) => ({ ...p }));
+          setUploadStatus("");
+          draftPages = ch.pages.map((p, idx) => ({
+            id: `${ch.id}_${idx}`,
+            url: p.url,
+            storagePath: p.storagePath || ""
+          }));
           renderDraftThumbs();
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
         row.querySelector('[data-act="delete"]').addEventListener("click", async () => {
-          chapters = chapters.filter((item) => item.id !== ch.id);
-          if (editingChapterId === ch.id) resetDraftForm();
-          await deleteChapterFromDB(ch.id);
-          renderAdminChapters();
-          showToast(`Глава ${ch.number} удалена`);
+          if (isSaving) return;
+          isSaving = true;
+          try {
+            for (const p of ch.pages) {
+              if (p.storagePath) {
+                try {
+                  await deleteObject(ref(storage, p.storagePath));
+                } catch (_) {}
+              }
+            }
+            await deleteDoc(doc(db, COLLECTION_NAME, ch.id));
+            if (editingChapterId === ch.id) resetDraftForm();
+            await fetchChaptersFromCloud();
+            renderAdminChapters();
+            showToast(`Глава ${ch.number} удалена для всех`);
+          } catch (err) {
+            console.error("Delete error:", err);
+            showToast("Ошибка при удалении главы");
+          } finally {
+            isSaving = false;
+          }
         });
 
         container.appendChild(row);
       });
     }
 
-    // Init
+    // Initial load
     (async function init() {
-      db = await openDB();
-      chapters = await loadChaptersFromDB();
+      await fetchChaptersFromCloud();
       renderHome();
     })();
   </script>
