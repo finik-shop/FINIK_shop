@@ -9,24 +9,32 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
-header.top{text-align:center;padding:28px 0 8px}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(11,11,16,.95);border-bottom:1px solid #1d1d28}
+#top .logo{font-weight:800;font-size:18px}
+#dots{border:0;background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer}
+#menu{display:none;position:fixed;right:12px;top:58px;z-index:30;background:var(--card);border:1px solid #2a2a38;border-radius:12px;min-width:210px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#menu a{display:block;padding:14px 16px}
+#menu a+a{border-top:1px solid #2a2a38}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 60px}
+header.hd{text-align:center;padding:20px 0 8px}
 h1{margin:0;font-size:34px}
 .sub{color:var(--mute);margin:6px 0 0}
 .cover{display:block;width:60%;max-width:260px;margin:18px auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;cursor:pointer}
 .list{display:grid;gap:10px;margin-top:22px}
 .ch{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:16px 18px;border-radius:12px;font-weight:600}
-.ch small{color:var(--mute);font-weight:400}
+.ch small{color:var(--mute);font-weight:400;white-space:nowrap;margin-left:10px}
 .reader{max-width:760px;margin:0 auto}
 .reader img{display:block;width:100%;height:auto;min-height:200px;background:#111}
-.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:rgba(11,11,16,.92);backdrop-filter:blur(8px)}
+.bar{position:sticky;top:61px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:rgba(11,11,16,.92)}
 .bar a{padding:8px 14px;border-radius:999px;background:var(--card);font-size:15px}
 .bar a.off{opacity:.35;pointer-events:none}
+.note{max-width:760px;margin:0 auto;padding:14px 16px;color:var(--ink);white-space:pre-wrap;line-height:1.5}
 .end{text-align:center;padding:30px 16px 60px}
-.mute{color:var(--mute);text-align:center;padding:40px 0}
+.mute{color:var(--mute);text-align:center;padding:40px 16px}
 .adm label{display:block;font-size:14px;color:var(--mute);margin-top:12px}
-.adm input[type=text],.adm input[type=password],.adm input[type=number],.adm input[type=file]{width:100%;padding:12px;border-radius:10px;border:1px solid #2a2a38;background:var(--card);color:var(--ink);font-size:16px;margin:4px 0}
+.adm input[type=text],.adm input[type=password],.adm input[type=number],.adm input[type=file],.adm textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2a2a38;background:var(--card);color:var(--ink);font-size:16px;margin:4px 0;font-family:inherit}
+.adm textarea{min-height:100px;resize:vertical}
 .row{display:flex;align-items:center;gap:8px;background:var(--card);padding:8px;border-radius:10px;margin-top:6px}
 .row img{width:44px;height:44px;object-fit:cover;border-radius:6px}
 .row span{flex:1;font-size:13px;word-break:break-all}
@@ -35,11 +43,14 @@ h1{margin:0;font-size:34px}
 </style>
 </head>
 <body>
+<div id="top"><a class="logo" id="logo" href="#/">Любофь</a><button id="dots" aria-label="Меню">⋯</button></div>
+<div id="menu"><a href="#/">🏠 Главная</a><a href="#/admin">🔑 Вход для автора</a></div>
 <div id="app"></div>
 <script>
 /* ===== НАСТРОЙКИ ===== */
 var SITE_TITLE = "Любофь";
 var SUBTITLE = "Манхва · читай онлайн";
+var MAX_PAGES = 100;
 /* ===================== */
 var EXTS = ["jpg","jpeg","png","webp"];
 var BASE = "chapters/";
@@ -47,19 +58,26 @@ var app = document.getElementById("app");
 var files = [];
 
 function $(i){ return document.getElementById(i); }
-function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function ls(k, v){
   try{
     if(v === undefined) return +localStorage.getItem("manhwa_" + k) || 0;
     localStorage.setItem("manhwa_" + k, v);
   }catch(e){ return 0; }
 }
-function store(k, v){
+function session(v){
   try{
-    if(v === undefined) return localStorage.getItem("manhwa_" + k) || "";
-    if(v === null) localStorage.removeItem("manhwa_" + k); else localStorage.setItem("manhwa_" + k, v);
-  }catch(e){ return ""; }
+    if(v === undefined) return JSON.parse(localStorage.getItem("manhwa_auth") || "null");
+    if(v === null) localStorage.removeItem("manhwa_auth"); else localStorage.setItem("manhwa_auth", JSON.stringify(v));
+  }catch(e){ return null; }
 }
+
+/* ===== меню ⋯ ===== */
+$("logo").textContent = SITE_TITLE;
+$("dots").onclick = function(e){ e.stopPropagation(); var m = $("menu"); m.style.display = m.style.display === "block" ? "none" : "block"; };
+document.addEventListener("click", function(){ $("menu").style.display = "none"; });
+
+/* ===== поиск картинок по-старому (если нет chapters.json) ===== */
 async function exists(u){
   try{ var r = await fetch(u, {method:"HEAD"}); return r.ok; }catch(e){ return false; }
 }
@@ -70,9 +88,9 @@ async function find(c, p){
   }
   return null;
 }
-async function pages(c){
+async function pagesOld(c){
   var out = [], k = 1, done = false;
-  while(!done && k < 500){
+  while(!done && k < 200){
     var batch = [];
     for(var i = 0; i < 8; i++) batch.push(find(c, k + i));
     var res = await Promise.all(batch);
@@ -83,56 +101,79 @@ async function pages(c){
   }
   return out;
 }
-async function chapterCount(){
-  var n = 0;
-  while(n < 500 && await find(n + 1, 1)) n++;
-  return n;
-}
-async function cover(){
-  var names = ["cover.jpg","cover.png","cover.webp"];
-  for(var i = 0; i < names.length; i++){ if(await exists(names[i])) return names[i]; }
-  return await find(1, 1);
+async function legacy(){
+  var out = [];
+  for(var n = 1; n < 100; n++){
+    var p = await pagesOld(n);
+    if(!p.length) break;
+    out.push({n:n, title:"", text:"", pages:p.length, urls:p});
+  }
+  return out;
 }
 
+/* ===== список глав ===== */
+async function loadChapters(){
+  try{
+    var r = await fetch("chapters.json?v=" + Date.now(), {cache:"no-store"});
+    if(r.ok){
+      var j = await r.json();
+      return (j.chapters || []).slice().sort(function(a, b){ return a.n - b.n; });
+    }
+  }catch(e){}
+  return legacy();
+}
+function imgUrls(c){
+  if(c.urls && c.urls.length) return c.urls;
+  var out = [];
+  for(var i = 1; i <= c.pages; i++) out.push(BASE + c.n + "-" + i + ".jpg");
+  return out;
+}
+
+/* ===== главная ===== */
 async function home(){
   document.title = SITE_TITLE;
   app.innerHTML = '<div class="mute">Загрузка…</div>';
-  var n = await chapterCount();
-  var cov = await cover();
-  var h = '<div class="wrap"><header class="top"><h1>' + SITE_TITLE + '</h1><p class="sub">' + SUBTITLE + '</p></header>';
-  if(cov) h += '<img class="cover" src="' + cov + '" alt="">';
-  if(!n){ h += '<p class="mute">Глав пока нет.</p></div>'; app.innerHTML = h; return; }
-  var last = ls("last");
-  var cont = last && last <= n;
-  h += '<p style="text-align:center"><a class="btn" href="#/' + (cont ? last : 1) + '">' + (cont ? "Продолжить: глава " + last : "Читать с начала") + '</a></p><div class="list">';
-  for(var i = n; i >= 1; i--) h += '<a class="ch" href="#/' + i + '">Глава ' + i + '<small>читать →</small></a>';
-  h += '</div></div>';
-  app.innerHTML = h;
+  var list = await loadChapters();
+  var h = '<div class="wrap"><header class="hd"><h1>' + esc(SITE_TITLE) + '</h1><p class="sub">' + esc(SUBTITLE) + '</p></header>';
+  if(!list.length){
+    app.innerHTML = h + '<p class="mute">Глав пока нет.</p></div>';
+    return;
+  }
+  var first = imgUrls(list[0])[0];
+  if(first) h += '<img class="cover" src="' + first + '" alt="">';
+  var last = ls("last"), cont = list.some(function(c){ return c.n === last; });
+  h += '<p style="text-align:center"><a class="btn" href="#/' + (cont ? last : list[0].n) + '">' + (cont ? "Продолжить: " + last + " глава" : "Читать с начала") + '</a></p><div class="list">';
+  list.forEach(function(c){
+    h += '<a class="ch" href="#/' + c.n + '"><span>' + c.n + ' глава' + (c.title ? ' — ' + esc(c.title) : '') + '</span><small>читать →</small></a>';
+  });
+  app.innerHTML = h + '</div></div>';
+  window.scrollTo(0, 0);
 }
 
-async function read(c){
+/* ===== чтение главы ===== */
+async function read(n){
   app.innerHTML = '<div class="mute">Загрузка главы…</div>';
-  var list = await pages(c);
-  if(!list.length){
+  var list = await loadChapters(), idx = -1;
+  list.forEach(function(c, i){ if(c.n === n) idx = i; });
+  if(idx < 0){
     app.innerHTML = '<div class="wrap"><p class="mute">Такой главы нет.</p><p style="text-align:center"><a class="btn" href="#/">На главную</a></p></div>';
     return;
   }
-  var hasNext = !!(await find(c + 1, 1));
-  document.title = "Глава " + c + " — " + SITE_TITLE;
-  ls("last", c);
-  var nav = '<div class="bar"><a href="#/' + (c - 1) + '" class="' + (c > 1 ? "" : "off") + '">← Назад</a><a href="#/">Главы</a><a href="#/' + (c + 1) + '" class="' + (hasNext ? "" : "off") + '">Дальше →</a></div>';
-  var h = nav + '<div class="reader">';
-  list.forEach(function(u, i){
+  var c = list[idx], prev = list[idx - 1], next = list[idx + 1];
+  document.title = c.n + " глава — " + SITE_TITLE;
+  ls("last", c.n);
+  var h = '<div class="bar"><a href="#/' + (prev ? prev.n : '') + '" class="' + (prev ? '' : 'off') + '">← Назад</a><a href="#/">Главы</a><a href="#/' + (next ? next.n : '') + '" class="' + (next ? '' : 'off') + '">Дальше →</a></div>';
+  h += '<div class="note"><b>' + c.n + ' глава' + (c.title ? ' — ' + esc(c.title) : '') + '</b>' + (c.text ? '\n\n' + esc(c.text) : '') + '</div><div class="reader">';
+  imgUrls(c).forEach(function(u, i){
     h += '<img src="' + u + '" alt="Страница ' + (i + 1) + '"' + (i > 2 ? ' loading="lazy"' : '') + '>';
   });
-  h += '</div><div class="end"><p>Конец главы ' + c + '</p>' +
-       (hasNext ? '<a class="btn" href="#/' + (c + 1) + '">Следующая глава →</a>' : '<p class="sub">Следующая глава скоро!</p>') +
-       '</div>';
+  h += '</div><div class="end"><p>Конец ' + c.n + ' главы</p>' +
+       (next ? '<a class="btn" href="#/' + next.n + '">Следующая глава →</a>' : '<p class="sub">Следующая глава скоро!</p>') + '</div>';
   app.innerHTML = h;
   window.scrollTo(0, 0);
 }
 
-/* ===== АДМИНКА (работает только с твоим токеном GitHub) ===== */
+/* ===== вход и загрузка глав (только по длинному паролю = токену GitHub) ===== */
 function guessRepo(){
   var h = location.hostname, p = location.pathname.split("/").filter(Boolean);
   if(h.slice(-10) === "github.io"){
@@ -151,6 +192,39 @@ async function gh(token, method, path, body){
   try{ j = await r.json(); }catch(e){}
   return {ok:r.ok, status:r.status, json:j};
 }
+async function need(p, what){
+  var r = await p;
+  if(!r.ok){
+    var m = "Не получилось (" + what + "): " + r.status + " " + (r.json.message || "");
+    if(r.status === 401 || r.status === 403 || r.status === 404) m += "\nПроверь пароль (токен): у него должно быть право Contents → Read and write для этого репозитория.";
+    throw new Error(m);
+  }
+  return r.json;
+}
+function log(t){ var e = $("log"); if(e) e.textContent = t; }
+
+function adminLogin(msg){
+  document.title = "Вход — " + SITE_TITLE;
+  var g = guessRepo();
+  app.innerHTML = '<div class="wrap adm"><h1 style="font-size:26px">Вход для автора</h1>' +
+    '<p class="sub">Введи свой длинный пароль (токен GitHub). Без него выкладывать главы нельзя.</p>' +
+    '<label>Пароль</label><input id="tk" type="password" autocomplete="off">' +
+    '<label>Ник на GitHub</label><input id="ow" type="text" value="' + esc(g.owner) + '">' +
+    '<label>Репозиторий</label><input id="rp" type="text" value="' + esc(g.repo) + '">' +
+    '<p style="text-align:center;margin-top:18px"><button class="btn" id="in" style="border:0;font-size:17px">Войти</button></p>' +
+    '<div id="log">' + esc(msg || "") + '</div></div>';
+  $("in").onclick = async function(){
+    var s = {token:$("tk").value.trim(), owner:$("ow").value.trim(), repo:$("rp").value.trim()};
+    if(!s.token || !s.owner || !s.repo){ log("Заполни пароль, ник и репозиторий."); return; }
+    log("Проверяю…");
+    var r = await gh(s.token, "GET", "/repos/" + s.owner + "/" + s.repo);
+    if(!r.ok){ log("Не подошло: " + r.status + " " + (r.json.message || "") + "\nПроверь пароль, ник и название репозитория."); return; }
+    if(r.json.permissions && r.json.permissions.push === false){ log("У этого пароля нет права записи."); return; }
+    session(s);
+    adminPanel();
+  };
+}
+
 function toJpeg(file){
   return new Promise(function(res, rej){
     var url = URL.createObjectURL(file), img = new Image();
@@ -171,55 +245,36 @@ function toJpeg(file){
     img.src = url;
   });
 }
-function log(t){ $("log").textContent = t; }
 function renderList(){
   $("lst").innerHTML = files.map(function(x, i){
     return '<div class="row"><img src="' + x.url + '" alt=""><span>' + (i + 1) + '. ' + esc(x.f.name) + '</span>' +
       '<button data-a="u" data-i="' + i + '">↑</button><button data-a="d" data-i="' + i + '">↓</button><button data-a="x" data-i="' + i + '">✕</button></div>';
   }).join("");
+  $("cnt").textContent = files.length ? "Выбрано: " + files.length + " из " + MAX_PAGES : "";
 }
-async function upload(){
-  var token = $("tk").value.trim(), owner = $("ow").value.trim(), repo = $("rp").value.trim(), ch = parseInt($("cn").value, 10);
-  if(!token || !owner || !repo || !ch){ log("Заполни токен, ник, репозиторий и номер главы."); return; }
-  if(!files.length){ log("Выбери картинки главы."); return; }
-  store("token", $("rm").checked ? token : null);
-  $("go").disabled = true;
-  for(var i = 0; i < files.length; i++){
-    log("Загружаю " + (i + 1) + " из " + files.length + "…");
-    var b64;
-    try{ b64 = await toJpeg(files[i].f); }
-    catch(e){ log("Ошибка с фото " + (i + 1) + ": " + e.message); $("go").disabled = false; return; }
-    var path = "/repos/" + owner + "/" + repo + "/contents/chapters/" + ch + "-" + (i + 1) + ".jpg";
-    var cur = await gh(token, "GET", path);
-    var body = {message:"Глава " + ch + ", страница " + (i + 1), content:b64};
-    if(cur.ok && cur.json.sha) body.sha = cur.json.sha;
-    var r = await gh(token, "PUT", path, body);
-    if(!r.ok){
-      log("Ошибка " + r.status + ": " + (r.json.message || "") + ((r.status === 401 || r.status === 403 || r.status === 404) ? "\nПроверь токен, ник и название репозитория." : ""));
-      $("go").disabled = false; return;
-    }
-  }
-  log("Готово! Глава " + ch + " загружена (" + files.length + " стр.). Сайт обновится примерно через минуту.");
-  $("go").disabled = false;
-}
-async function admin(){
-  document.title = "Админка — " + SITE_TITLE;
-  var g = guessRepo(), next = (await chapterCount()) + 1;
+
+async function adminPanel(){
+  var s = session();
+  if(!s){ adminLogin(); return; }
+  document.title = "Автор — " + SITE_TITLE;
+  var list = await loadChapters();
+  var next = list.length ? list[list.length - 1].n + 1 : 1;
   files = [];
-  app.innerHTML = '<div class="wrap adm"><h1 style="font-size:26px">Админка</h1>' +
-    '<p class="sub">Загружать главы может только тот, у кого есть токен GitHub.</p>' +
-    '<label>Токен GitHub</label><input id="tk" type="password" autocomplete="off" value="' + esc(store("token")) + '">' +
-    '<label><input id="rm" type="checkbox" checked style="width:auto;margin:0 6px 0 0">Запомнить на этом устройстве</label>' +
-    '<label>Ник на GitHub</label><input id="ow" type="text" value="' + esc(g.owner) + '">' +
-    '<label>Репозиторий</label><input id="rp" type="text" value="' + esc(g.repo) + '">' +
+  app.innerHTML = '<div class="wrap adm"><h1 style="font-size:26px">Добавить главу</h1>' +
+    '<p class="sub">Уже выложено глав: ' + list.length + '. Если указать номер существующей главы, она заменится.</p>' +
     '<label>Номер главы</label><input id="cn" type="number" min="1" value="' + next + '">' +
-    '<label>Страницы главы (выбери все картинки)</label><input id="fl" type="file" accept="image/*" multiple>' +
-    '<div id="lst"></div>' +
-    '<p style="text-align:center;margin-top:18px"><button class="btn" id="go" style="border:0;font-size:17px">Загрузить главу</button></p>' +
-    '<div id="log"></div><p style="text-align:center"><a href="#/" class="sub">← на сайт</a></p></div>';
+    '<label>Название главы (необязательно)</label><input id="ct" type="text">' +
+    '<label>Текст от автора (необязательно, покажется над картинками)</label><textarea id="tx"></textarea>' +
+    '<label>Страницы (до ' + MAX_PAGES + ' фото)</label><input id="fl" type="file" accept="image/*" multiple>' +
+    '<div id="cnt" class="sub"></div><div id="lst"></div>' +
+    '<p style="text-align:center;margin-top:18px"><button class="btn" id="go" style="border:0;font-size:17px">Выложить главу</button></p>' +
+    '<div id="log"></div><p style="text-align:center"><a href="#/" class="sub">← на сайт</a> · <a href="#/admin" id="out" class="sub">выйти</a></p></div>';
   $("fl").onchange = function(){
-    files = Array.prototype.slice.call(this.files).map(function(f){ return {f:f, url:URL.createObjectURL(f)}; })
-      .sort(function(a, b){ return a.f.name.localeCompare(b.f.name, undefined, {numeric:true}); });
+    var add = Array.prototype.slice.call(this.files).sort(function(a, b){ return a.name.localeCompare(b.name, undefined, {numeric:true}); })
+      .map(function(f){ return {f:f, url:URL.createObjectURL(f)}; });
+    files = files.concat(add);
+    if(files.length > MAX_PAGES){ files = files.slice(0, MAX_PAGES); log("Больше " + MAX_PAGES + " фото в одну главу нельзя, лишние убрал."); }
+    this.value = "";
     renderList();
   };
   $("lst").onclick = function(e){
@@ -230,11 +285,62 @@ async function admin(){
     if(a === "x"){ files.splice(i, 1); }
     renderList();
   };
+  $("out").onclick = function(e){ e.preventDefault(); session(null); adminLogin(); };
   $("go").onclick = upload;
 }
 
+async function upload(){
+  var s = session(), ch = parseInt($("cn").value, 10);
+  if(!s){ adminLogin(); return; }
+  if(!ch || ch < 1){ log("Укажи номер главы."); return; }
+  if(!files.length){ log("Выбери картинки главы."); return; }
+  $("go").disabled = true;
+  try{
+    var base = "/repos/" + s.owner + "/" + s.repo;
+    var rp = await need(gh(s.token, "GET", base), "репозиторий");
+    var br = rp.default_branch;
+    var ref = await need(gh(s.token, "GET", base + "/git/ref/heads/" + br), "ветка");
+    var parent = ref.object.sha;
+    var cm = await need(gh(s.token, "GET", base + "/git/commits/" + parent), "коммит");
+    var man = {chapters:[]};
+    var mf = await gh(s.token, "GET", base + "/contents/chapters.json?ref=" + br);
+    if(mf.ok && mf.json.content){
+      try{
+        var bin = atob(mf.json.content.replace(/\n/g, ""));
+        var bytes = Uint8Array.from(bin, function(c){ return c.charCodeAt(0); });
+        man = JSON.parse(new TextDecoder().decode(bytes));
+      }catch(e){}
+    }else{
+      log("Смотрю, какие главы уже есть…");
+      man.chapters = await legacy();
+    }
+    var tree = [];
+    for(var i = 0; i < files.length; i++){
+      log("Загружаю фото " + (i + 1) + " из " + files.length + "…");
+      var b64 = await toJpeg(files[i].f);
+      var bl = await need(gh(s.token, "POST", base + "/git/blobs", {content:b64, encoding:"base64"}), "фото " + (i + 1));
+      tree.push({path:"chapters/" + ch + "-" + (i + 1) + ".jpg", mode:"100644", type:"blob", sha:bl.sha});
+    }
+    var entry = {n:ch, title:$("ct").value.trim(), text:$("tx").value.trim(), pages:files.length};
+    var arr = (man.chapters || []).filter(function(c){ return c.n !== ch; });
+    arr.push(entry);
+    arr.sort(function(a, b){ return a.n - b.n; });
+    tree.push({path:"chapters.json", mode:"100644", type:"blob", content:JSON.stringify({chapters:arr}, null, 1)});
+    log("Сохраняю главу…");
+    var nt = await need(gh(s.token, "POST", base + "/git/trees", {base_tree:cm.tree.sha, tree:tree}), "дерево файлов");
+    var nc = await need(gh(s.token, "POST", base + "/git/commits", {message:"Глава " + ch, tree:nt.sha, parents:[parent]}), "коммит");
+    await need(gh(s.token, "PATCH", base + "/git/refs/heads/" + br, {sha:nc.sha}), "публикация");
+    log("Готово! " + ch + " глава выложена (" + files.length + " стр.). Сайт обновится примерно через минуту.");
+  }catch(e){
+    log("Ошибка: " + e.message);
+  }
+  $("go").disabled = false;
+}
+
+/* ===== переходы по страницам ===== */
 function route(){
-  if(location.hash === "#/admin"){ admin(); return; }
+  $("menu").style.display = "none";
+  if(location.hash === "#/admin"){ if(session()) adminPanel(); else adminLogin(); return; }
   var m = location.hash.match(/^#\/(\d+)$/);
   if(m) read(+m[1]); else home();
 }
