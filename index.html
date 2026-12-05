@@ -254,6 +254,14 @@
       gap: 12px;
     }
 
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .panel h3 {
       font-size: 17px;
       font-weight: 700;
@@ -299,6 +307,93 @@
       line-height: 1.4;
     }
 
+    .draft-pages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .draft-page-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .draft-page-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .draft-page-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-2);
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .draft-thumb {
+      width: 54px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .draft-page-name {
+      font-size: 13px;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .draft-page-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent-2);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .icon-btn.del {
+      background: #be185d;
+      border-color: #be185d;
+      color: #fff;
+    }
+
+    .icon-btn.del:hover {
+      background: #9d174d;
+    }
+
     .msg {
       font-size: 14px;
       padding: 10px 12px;
@@ -330,6 +425,29 @@
       background: var(--bg);
       border-radius: 10px;
       border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .admin-item-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .edit-btn {
+      background: var(--card-2);
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .edit-btn:hover {
+      border-color: var(--accent);
     }
 
     .del-btn {
@@ -340,7 +458,6 @@
       padding: 7px 11px;
       font-size: 13px;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .del-btn:hover {
@@ -395,7 +512,12 @@
     <!-- Админка -->
     <div id="adminView" style="display:none;">
       <div class="panel" style="margin-bottom: 20px;">
-        <h3>Выложить главу из галереи</h3>
+        <div class="panel-header">
+          <h3 id="editorHeading">Новая глава из галереи</h3>
+          <button class="btn secondary" id="cancelEditBtn" style="display:none; padding: 7px 12px; font-size: 13px;" onclick="cancelEditChapter()">
+            Отменить редактирование
+          </button>
+        </div>
 
         <label>GitHub Token (сохранится только в твоём браузере)</label>
         <input type="password" id="ghTokenInput" placeholder="Вставь токен GitHub" />
@@ -407,12 +529,13 @@
         <input type="text" id="chTitle" placeholder="Название главы" />
 
         <div class="file-box">
-          <label>Выбери картинки из галереи (по порядку)</label>
-          <input type="file" id="galleryInput" accept="image/*" multiple onchange="updateSelectedFiles()" />
-          <div class="preview-list" id="selectedFilesInfo">Файлы не выбраны</div>
+          <label>Добавить картинки из галереи (можно выбирать несколько раз подряд)</label>
+          <input type="file" id="galleryInput" accept="image/*" multiple onchange="handleGallerySelection()" />
+          <div class="preview-list" id="selectedFilesInfo">Кадров в списке: 0</div>
+          <div class="draft-pages" id="draftPagesList"></div>
         </div>
 
-        <button class="btn" id="publishBtn" onclick="publishFromGallery()">Выложить главу</button>
+        <button class="btn" id="publishBtn" onclick="publishDraftChapter()">Выложить главу</button>
         <div class="msg" id="adminMsg"></div>
       </div>
 
@@ -434,6 +557,10 @@
     let chapters = [];
     let currentChapterIndex = -1;
     let chaptersFileSha = null;
+    let editingChapterId = null;
+
+    // Элемент черновика: { uid, kind: "new" | "existing", file?, previewUrl, url, label }
+    let draftPages = [];
 
     window.toggleMenu = () => {
       document.getElementById("dropdown").classList.toggle("open");
@@ -526,20 +653,123 @@
           document.getElementById("ghTokenInput").value = savedToken;
         }
         await loadChapters();
+        renderDraftPages();
         renderAdminChapters();
       } else {
         document.getElementById("loginErr").style.display = "block";
       }
     };
 
-    window.updateSelectedFiles = () => {
-      const files = Array.from(document.getElementById("galleryInput").files || []);
-      const info = document.getElementById("selectedFilesInfo");
-      if (files.length === 0) {
-        info.textContent = "Файлы не выбраны";
-      } else {
-        info.textContent = `Выбрано кадров: ${files.length} (${files.map((f) => f.name).join(", ")})`;
+    function clearDraftObjectUrls() {
+      draftPages.forEach((p) => {
+        if (p.kind === "new" && p.previewUrl) {
+          URL.revokeObjectURL(p.previewUrl);
+        }
+      });
+    }
+
+    window.handleGallerySelection = () => {
+      const input = document.getElementById("galleryInput");
+      const files = Array.from(input.files || []);
+      if (files.length === 0) return;
+
+      files.forEach((file) => {
+        draftPages.push({
+          uid: "pg_" + Math.random().toString(36).slice(2, 9) + "_" + Date.now(),
+          kind: "new",
+          file,
+          previewUrl: URL.createObjectURL(file),
+          url: "",
+          label: file.name || "Кадр из галереи"
+        });
+      });
+
+      input.value = "";
+      renderDraftPages();
+    };
+
+    window.moveDraftPage = (index, delta) => {
+      const target = index + delta;
+      if (target < 0 || target >= draftPages.length) return;
+      const temp = draftPages[index];
+      draftPages[index] = draftPages[target];
+      draftPages[target] = temp;
+      renderDraftPages();
+    };
+
+    window.removeDraftPage = (index) => {
+      const item = draftPages[index];
+      if (item && item.kind === "new" && item.previewUrl) {
+        URL.revokeObjectURL(item.previewUrl);
       }
+      draftPages.splice(index, 1);
+      renderDraftPages();
+    };
+
+    function renderDraftPages() {
+      const info = document.getElementById("selectedFilesInfo");
+      const listEl = document.getElementById("draftPagesList");
+      info.textContent = draftPages.length
+        ? `Кадров в главе: ${draftPages.length} — можно менять порядок ↑/↓ или удалять ✕`
+        : "Кадров в списке: 0";
+
+      listEl.innerHTML = "";
+      draftPages.forEach((page, idx) => {
+        const card = document.createElement("div");
+        card.className = "draft-page-card";
+        card.innerHTML = `
+          <div class="draft-page-left">
+            <div class="draft-page-num">#${idx + 1}</div>
+            <img class="draft-thumb" src="${page.previewUrl || page.url}" alt="Кадр ${idx + 1}" />
+            <div class="draft-page-name">${page.label}</div>
+          </div>
+          <div class="draft-page-actions">
+            <button type="button" class="icon-btn" title="Вверх" onclick="moveDraftPage(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" class="icon-btn" title="Вниз" onclick="moveDraftPage(${idx}, 1)" ${idx === draftPages.length - 1 ? "disabled" : ""}>↓</button>
+            <button type="button" class="icon-btn del" title="Удалить кадр" onclick="removeDraftPage(${idx})">✕</button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    window.startEditChapter = (id) => {
+      const ch = chapters.find((item) => item.id === id);
+      if (!ch) return;
+
+      clearDraftObjectUrls();
+      editingChapterId = ch.id;
+      document.getElementById("editorHeading").textContent = `Редактирование: Глава ${ch.number}`;
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      document.getElementById("publishBtn").textContent = "Сохранить изменения";
+      document.getElementById("chNumber").value = ch.number || "";
+      document.getElementById("chTitle").value = ch.title || "";
+
+      draftPages = (ch.images || []).map((url, idx) => ({
+        uid: "ex_" + idx + "_" + Date.now(),
+        kind: "existing",
+        file: null,
+        previewUrl: url,
+        url,
+        label: `Страница ${idx + 1}`
+      }));
+
+      renderDraftPages();
+      document.getElementById("adminMsg").className = "msg";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.cancelEditChapter = () => {
+      clearDraftObjectUrls();
+      editingChapterId = null;
+      draftPages = [];
+      document.getElementById("editorHeading").textContent = "Новая глава из галереи";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      document.getElementById("publishBtn").textContent = "Выложить главу";
+      document.getElementById("chNumber").value = "";
+      document.getElementById("chTitle").value = "";
+      document.getElementById("galleryInput").value = "";
+      renderDraftPages();
     };
 
     function showAdminMessage(text, isError = false) {
@@ -589,7 +819,8 @@
         return { list: [], sha: null };
       }
       if (!res.ok) {
-        throw new Error("Не удалось прочитать список глав из репозитория");
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || "Не удалось прочитать список глав из репозитория");
       }
 
       const data = await res.json();
@@ -633,7 +864,7 @@
     async function uploadFileToGitHub(file, chapterFolder, index, token) {
       const extMatch = (file.name || "").match(/\.[a-zA-Z0-9]+$/);
       const ext = extMatch ? extMatch[0].toLowerCase() : ".jpg";
-      const fileName = `${String(index + 1).padStart(3, "0")}${ext}`;
+      const fileName = `${String(index + 1).padStart(3, "0")}_${Date.now()}${ext}`;
       const path = `chapters/${chapterFolder}/${fileName}`;
       const base64Content = await fileToBase64(file);
 
@@ -653,17 +884,16 @@
 
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.message || `Ошибка загрузки ${fileName}`);
+        throw new Error(errData.message || `Ошибка загрузки ${file.name || fileName}`);
       }
 
       return `https://${GH_OWNER}.github.io/${GH_REPO}/${path}`;
     }
 
-    window.publishFromGallery = async () => {
+    window.publishDraftChapter = async () => {
       const token = document.getElementById("ghTokenInput").value.trim();
       const number = document.getElementById("chNumber").value.trim();
       const title = document.getElementById("chTitle").value.trim();
-      const files = Array.from(document.getElementById("galleryInput").files || []);
 
       if (!token) {
         showAdminMessage("Вставь GitHub Token.", true);
@@ -673,57 +903,81 @@
         showAdminMessage("Укажи номер главы.", true);
         return;
       }
-      if (files.length === 0) {
-        showAdminMessage("Выбери хотя бы одну картинку из галереи.", true);
+      if (draftPages.length === 0) {
+        showAdminMessage("Добавь хотя бы один кадр.", true);
         return;
       }
 
       localStorage.setItem(TOKEN_STORAGE_KEY, token);
 
       const btn = document.getElementById("publishBtn");
+      const cancelBtn = document.getElementById("cancelEditBtn");
       btn.disabled = true;
+      cancelBtn.disabled = true;
 
       try {
         const safeFolder = number.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const imageUrls = [];
+        const finalImages = [];
 
-        for (let i = 0; i < files.length; i++) {
-          btn.textContent = `Загрузка кадра ${i + 1} из ${files.length}...`;
-          const imgUrl = await uploadFileToGitHub(files[i], safeFolder, i, token);
-          imageUrls.push(imgUrl);
+        for (let i = 0; i < draftPages.length; i++) {
+          const item = draftPages[i];
+          if (item.kind === "existing" && item.url) {
+            finalImages.push(item.url);
+          } else if (item.kind === "new" && item.file) {
+            btn.textContent = `Загрузка кадра ${i + 1} из ${draftPages.length}...`;
+            const imgUrl = await uploadFileToGitHub(item.file, safeFolder, i, token);
+            finalImages.push(imgUrl);
+          }
         }
 
-        btn.textContent = "Публикуем главу...";
+        btn.textContent = "Сохраняем главу...";
         const latest = await getChaptersFileFromGitHub(token);
-        const newChapter = {
-          id: "ch_" + Date.now(),
-          number,
-          title,
-          images: imageUrls
-        };
+        let updatedList;
 
-        const updatedList = [...latest.list, newChapter];
+        if (editingChapterId) {
+          updatedList = latest.list.map((ch) =>
+            ch.id === editingChapterId
+              ? { ...ch, number, title, images: finalImages }
+              : ch
+          );
+          if (!updatedList.some((ch) => ch.id === editingChapterId)) {
+            updatedList.push({ id: editingChapterId, number, title, images: finalImages });
+          }
+        } else {
+          updatedList = [
+            ...latest.list,
+            {
+              id: "ch_" + Date.now(),
+              number,
+              title,
+              images: finalImages
+            }
+          ];
+        }
+
         chaptersFileSha = await saveChaptersFileToGitHub(
           updatedList,
           latest.sha,
           token,
-          `Publish chapter ${number}`
+          editingChapterId ? `Update chapter ${number}` : `Publish chapter ${number}`
         );
 
         chapters = updatedList.sort((a, b) => parseFloat(a.number) - parseFloat(b.number));
-
-        document.getElementById("chNumber").value = "";
-        document.getElementById("chTitle").value = "";
-        document.getElementById("galleryInput").value = "";
-        document.getElementById("selectedFilesInfo").textContent = "Файлы не выбраны";
-        showAdminMessage("Готово! Глава сохранена и появится у всех после обновления страницы на GitHub Pages.");
+        const wasEditing = Boolean(editingChapterId);
+        cancelEditChapter();
+        showAdminMessage(
+          wasEditing
+            ? "Изменения сохранены! Обновлённая глава появится у всех после обновления GitHub Pages."
+            : "Готово! Глава выложена и появится у всех после обновления GitHub Pages."
+        );
         renderCatalog();
         renderAdminChapters();
       } catch (err) {
         showAdminMessage("Ошибка: " + err.message, true);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Выложить главу";
+        cancelBtn.disabled = false;
+        btn.textContent = editingChapterId ? "Сохранить изменения" : "Выложить главу";
       }
     };
 
@@ -744,6 +998,9 @@
           `Remove chapter ${id}`
         );
         chapters = updatedList.sort((a, b) => parseFloat(a.number) - parseFloat(b.number));
+        if (editingChapterId === id) {
+          cancelEditChapter();
+        }
         showAdminMessage("Глава удалена.");
         renderCatalog();
         renderAdminChapters();
@@ -790,7 +1047,10 @@
             ${ch.title ? " — " + ch.title : ""}
             <span style="color:#c29fb0;font-size:12px;"> (${(ch.images || []).length} стр.)</span>
           </div>
-          <button class="del-btn" onclick="removeChapter('${ch.id}')">Удалить</button>
+          <div class="admin-item-btns">
+            <button class="edit-btn" onclick="startEditChapter('${ch.id}')">Изменить</button>
+            <button class="del-btn" onclick="removeChapter('${ch.id}')">Удалить</button>
+          </div>
         `;
         box.appendChild(row);
       });
