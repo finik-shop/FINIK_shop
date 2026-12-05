@@ -6,211 +6,331 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Любофь</title>
+<meta name="color-scheme" content="dark">
+
+<title>Любофь ♡</title>
 
 <style>
 
 :root {
 
-  --bg: #0a0a0f;
+  --bg:#0a0a0f;
 
-  --card: #15151e;
+  --card:#15151e;
 
-  --accent: #ff5c8a;
+  --card2:#20202c;
 
-  --text: #f3eee6;
+  --text:#f3eee6;
 
-  --muted: #9b98a8;
+  --muted:#9b98a8;
 
-}
+  --pink:#ff5c8a;
 
-* {
-
-  box-sizing: border-box;
+  --line:#30303d;
 
 }
+
+* { box-sizing:border-box; }
 
 body {
 
-  margin: 0;
+  margin:0;
 
-  background: var(--bg);
+  background:var(--bg);
 
-  color: var(--text);
+  color:var(--text);
 
-  font-family: Arial, sans-serif;
+  font-family:Arial,sans-serif;
 
 }
 
+button,input,textarea { font:inherit; }
+
+button {
+
+  border:0;
+
+  border-radius:10px;
+
+  padding:11px 17px;
+
+  background:var(--pink);
+
+  color:white;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+}
+
+button:disabled { opacity:.5; cursor:not-allowed; }
+
 header {
 
-  position: sticky;
+  position:sticky;
 
-  top: 0;
+  top:0;
 
-  padding: 18px;
+  z-index:5;
 
-  background: #101018;
+  display:flex;
 
-  border-bottom: 1px solid #292936;
+  justify-content:space-between;
 
-  display: flex;
+  align-items:center;
 
-  justify-content: space-between;
+  padding:15px 18px;
 
-  align-items: center;
+  background:#101018;
+
+  border-bottom:1px solid var(--line);
 
 }
 
 .logo {
 
-  color: var(--accent);
+  color:var(--pink);
 
-  font-size: 25px;
+  font-size:25px;
 
-  font-weight: bold;
+  font-weight:900;
 
-}
-
-button {
-
-  border: none;
-
-  padding: 11px 17px;
-
-  border-radius: 10px;
-
-  background: var(--accent);
-
-  color: white;
-
-  font-weight: bold;
-
-  cursor: pointer;
+  text-decoration:none;
 
 }
 
 .container {
 
-  max-width: 750px;
+  width:min(760px,100%);
 
-  margin: auto;
+  margin:auto;
 
-  padding: 20px;
+  padding:20px 16px 60px;
 
 }
 
 .hero {
 
-  text-align: center;
+  text-align:center;
 
-  padding: 45px 10px;
+  padding:45px 15px 30px;
 
 }
 
 .hero h1 {
 
-  font-size: 42px;
+  font-size:43px;
 
-  margin-bottom: 8px;
+  margin:0 0 10px;
 
 }
 
-.muted {
+.muted { color:var(--muted); }
 
-  color: var(--muted);
+.card {
+
+  background:var(--card);
+
+  border:1px solid var(--line);
+
+  border-radius:15px;
+
+  padding:17px;
+
+  margin:12px 0;
 
 }
 
 .chapter {
 
-  display: flex;
+  display:flex;
 
-  align-items: center;
+  align-items:center;
 
-  gap: 15px;
+  gap:14px;
 
-  padding: 16px;
+  padding:15px;
 
-  margin: 12px 0;
+  margin:11px 0;
 
-  background: var(--card);
+  background:var(--card);
 
-  border-radius: 14px;
+  border:1px solid var(--line);
 
-  text-decoration: none;
+  border-radius:14px;
 
-  color: white;
+  color:white;
+
+  text-decoration:none;
 
 }
 
 .chapter-number {
 
-  background: var(--accent);
+  display:grid;
 
-  padding: 14px;
+  place-items:center;
 
-  border-radius: 10px;
+  min-width:46px;
 
-  font-weight: bold;
+  height:46px;
+
+  border-radius:12px;
+
+  background:var(--pink);
+
+  font-weight:bold;
+
+}
+
+.chapter-info { flex:1; min-width:0; }
+
+.chapter-info small {
+
+  display:block;
+
+  color:var(--muted);
+
+  margin-top:5px;
 
 }
 
 .reader img {
 
-  width: 100%;
+  display:block;
 
-  display: block;
+  width:100%;
+
+  height:auto;
 
 }
 
 .panel {
 
-  background: var(--card);
+  background:var(--card);
 
-  padding: 20px;
+  border:1px solid var(--line);
 
-  border-radius: 15px;
+  border-radius:16px;
 
-  margin-top: 20px;
+  padding:20px;
 
-}
-
-input, textarea {
-
-  width: 100%;
-
-  padding: 12px;
-
-  margin: 8px 0 15px;
-
-  background: #0a0a0f;
-
-  border: 1px solid #333;
-
-  border-radius: 9px;
-
-  color: white;
+  margin:20px auto;
 
 }
 
-textarea {
+label {
 
-  min-height: 90px;
+  display:block;
+
+  color:var(--muted);
+
+  font-size:14px;
+
+  margin:15px 0 7px;
 
 }
+
+input,textarea {
+
+  width:100%;
+
+  padding:12px;
+
+  background:var(--bg);
+
+  color:white;
+
+  border:1px solid var(--line);
+
+  border-radius:10px;
+
+}
+
+textarea { min-height:90px; resize:vertical; }
 
 .status {
 
-  color: var(--muted);
+  white-space:pre-wrap;
 
-  margin-top: 15px;
+  color:var(--muted);
 
-  white-space: pre-wrap;
+  font-size:14px;
+
+  margin-top:14px;
 
 }
+
+.secondary { background:var(--card2); }
+
+.danger { background:#a83250; }
+
+.row {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  padding:10px;
+
+  margin:8px 0;
+
+  background:var(--bg);
+
+  border:1px solid var(--line);
+
+  border-radius:10px;
+
+}
+
+.row span { flex:1; }
+
+.row button { padding:9px 12px; }
+
+.nav {
+
+  display:flex;
+
+  gap:8px;
+
+  flex-wrap:wrap;
+
+  margin:15px 0;
+
+}
+
+.nav button { background:var(--card2); }
+
+.preview {
+
+  display:grid;
+
+  grid-template-columns:repeat(3,1fr);
+
+  gap:8px;
+
+  margin-top:12px;
+
+}
+
+.preview img {
+
+  width:100%;
+
+  aspect-ratio:3/4;
+
+  object-fit:cover;
+
+  border-radius:8px;
+
+}
+
+hr { border:0; border-top:1px solid var(--line); margin:20px 0; }
 
 </style>
 
@@ -220,37 +340,25 @@ textarea {
 
 <header>
 
-  <div class="logo">Любофь ♡</div>
+  <a class="logo" href="#/">Любофь ♡</a>
 
-  <button onclick="location.hash='#/admin'">
-
-    Автор
-
-  </button>
+  <button id="homeButton">Главная</button>
 
 </header>
 
 <main id="app">
 
-  <div class="hero">
-
-    <h1>Любофь ♡</h1>
-
-    <p class="muted">Манхва · читай онлайн</p>
-
-  </div>
-
-  <div class="container" id="chapters">
-
-    Загрузка глав...
-
-  </div>
+  <div class="hero">Загрузка...</div>
 
 </main>
 
 <script type="module">
 
-// FIREBASE ПОДКЛЮЧЕНИЕ
+// ======================================
+
+// 1. FIREBASE НАСТРОЙКИ
+
+// ======================================
 
 import { initializeApp } from
 
@@ -294,13 +402,13 @@ import {
 
   signInWithEmailAndPassword,
 
-  signOut
+  signOut,
+
+  onAuthStateChanged
 
 } from
 
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-// ВСТАВЬ СЮДА СВОИ ДАННЫЕ FIREBASE
 
 const firebaseConfig = {
 
@@ -320,7 +428,9 @@ const firebaseConfig = {
 
 };
 
-const ADMIN_EMAIL = "ТВОЯ_ПОЧТА_АДМИНА";
+// Почта администратора из Firebase Authentication
+
+const ADMIN_EMAIL = "ТВОЯ_ПОЧТА";
 
 const firebaseApp = initializeApp(firebaseConfig);
 
@@ -332,175 +442,839 @@ const auth = getAuth(firebaseApp);
 
 const app = document.getElementById("app");
 
-// ЗАГРУЗКА ГЛАВ
+let selectedFiles = [];
 
-async function loadChapters() {
+let currentUser = null;
 
-  const snapshot = await get(ref(db, "chapters"));
+let busy = false;
 
-  if (!snapshot.exists()) {
+const MAX_PAGES = 100;
 
-    return {};
+// ======================================
 
-  }
+// 2. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
 
-  return snapshot.val();
+// ======================================
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+
+    "&":"&amp;",
+
+    "<":"&lt;",
+
+    ">":"&gt;",
+
+    '"':"&quot;",
+
+    "'":"&#39;"
+
+  }[c]));
 
 }
 
-// ГЛАВНАЯ СТРАНИЦА
+function isAdmin() {
+
+  return !!currentUser &&
+
+    currentUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+}
+
+function setStatus(message) {
+
+  const status = document.getElementById("status");
+
+  if (status) status.textContent = message;
+
+}
+
+function setBusy(value) {
+
+  busy = value;
+
+  document.querySelectorAll("button").forEach(button => {
+
+    if (button.dataset.allowBusy !== "true") {
+
+      button.disabled = value;
+
+    }
+
+  });
+
+}
+
+async function getChapters() {
+
+  const snapshot = await get(ref(db, "chapters"));
+
+  return snapshot.exists() ? snapshot.val() : {};
+
+}
+
+// ======================================
+
+// 3. ГЛАВНАЯ СТРАНИЦА
+
+// ======================================
 
 async function home() {
 
-  const chapters = await loadChapters();
+  app.innerHTML = `
 
-  document.getElementById("app").innerHTML = `
-
-    <div class="hero">
+    <section class="hero">
 
       <h1>Любофь ♡</h1>
 
       <p class="muted">Манхва · читай онлайн</p>
 
-    </div>
+    </section>
 
-    <div class="container">
+    <section class="container">
 
-      <h2>Главы</h2>
+      <h2>Все главы</h2>
 
-      <div id="chapters"></div>
+      <div id="chapterList" class="muted">Загрузка глав...</div>
 
-    </div>
+    </section>
 
   `;
 
-  const box = document.getElementById("chapters");
+  try {
 
-  const list = Object.entries(chapters)
+    const chapters = await getChapters();
 
-    .sort((a,b) => Number(a[0]) - Number(b[0]));
+    const list = Object.entries(chapters)
 
-  if (!list.length) {
+      .sort((a,b) => Number(a[0]) - Number(b[0]));
 
-    box.innerHTML = '<p class="muted">Глав пока нет.</p>';
+    const box = document.getElementById("chapterList");
 
-    return;
+    if (!box) return;
 
-  }
+    if (!list.length) {
 
-  list.forEach(([id, chapter]) => {
+      box.innerHTML = "Пока нет опубликованных глав.";
 
-    box.innerHTML += `
+      return;
 
-      <a class="chapter" href="#/${id}">
+    }
 
-        <span class="chapter-number">${id}</span>
+    box.innerHTML = list.map(([id,c]) => `
 
-        <span>
+      <a class="chapter" href="#/${encodeURIComponent(id)}">
 
-          <b>${escapeHTML(chapter.title || "Глава " + id)}</b>
+        <span class="chapter-number">${escapeHTML(id)}</span>
 
-          <div class="muted">
+        <span class="chapter-info">
 
-            ${chapter.pages.length} страниц
+          <b>${escapeHTML(c.title || "Глава " + id)}</b>
 
-          </div>
+          <small>${(c.pages || []).length} страниц</small>
 
         </span>
 
+        <span>›</span>
+
       </a>
 
-    `;
+    `).join("");
 
-  });
+  } catch (error) {
 
-}
+    document.getElementById("chapterList").textContent =
 
-// ЗАЩИТА ТЕКСТА ОТ HTML-ВСТАВОК
-
-function escapeHTML(value) {
-
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-
-    "&": "&amp;",
-
-    "<": "&lt;",
-
-    ">": "&gt;",
-
-    '"': "&quot;",
-
-    "'": "&#39;"
-
-  }[char]));
-
-}
-
-// ЧТЕНИЕ ГЛАВЫ
-
-async function readChapter(id) {
-
-  const snapshot = await get(ref(db, "chapters/" + id));
-
-  if (!snapshot.exists()) {
-
-    app.innerHTML = `
-
-      <div class="container">
-
-        <h2>Глава не найдена</h2>
-
-        <button onclick="location.hash='#/'">Назад</button>
-
-      </div>
-
-    `;
-
-    return;
+      "Не удалось загрузить главы: " + error.message;
 
   }
 
-  const chapter = snapshot.val();
+}
+
+// ======================================
+
+// 4. ЧТЕНИЕ ГЛАВ
+
+// ======================================
+
+async function readChapter(id) {
 
   app.innerHTML = `
 
     <div class="container">
 
-      <button onclick="location.hash='#/'">← Назад</button>
-
-      <h2>Глава ${escapeHTML(id)}</h2>
-
-      <p class="muted">
-
-        ${escapeHTML(chapter.title || "")}
-
-      </p>
+      <p class="muted">Загружаю главу...</p>
 
     </div>
 
-    <div class="reader" id="reader"></div>
-
   `;
 
-  const reader = document.getElementById("reader");
+  try {
 
-  chapter.pages.forEach((url, index) => {
+    const chapters = await getChapters();
 
-    const img = document.createElement("img");
+    const chapter = chapters[id];
 
-    img.src = url;
+    if (!chapter) {
 
-    img.alt = "Страница " + (index + 1);
+      app.innerHTML = `
 
-    img.loading = index < 2 ? "eager" : "lazy";
+        <div class="container">
 
-    reader.appendChild(img);
+          <h2>Глава не найдена</h2>
 
-  });
+          <button onclick="location.hash='#/'">На главную</button>
+
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+    const ids = Object.keys(chapters)
+
+      .sort((a,b) => Number(a) - Number(b));
+
+    const index = ids.indexOf(id);
+
+    const previous = ids[index - 1];
+
+    const next = ids[index + 1];
+
+    app.innerHTML = `
+
+      <div class="container">
+
+        <div class="nav">
+
+          <button id="backButton">← Главная</button>
+
+          ${previous ? `<button id="prevButton">‹ Назад</button>` : ""}
+
+          ${next ? `<button id="nextButton">Дальше ›</button>` : ""}
+
+        </div>
+
+        <h2>Глава ${escapeHTML(id)}</h2>
+
+        <h3>${escapeHTML(chapter.title || "")}</h3>
+
+        <p class="muted">${escapeHTML(chapter.description || "")}</p>
+
+      </div>
+
+      <div class="reader" id="reader"></div>
+
+      <div class="container">
+
+        <button id="bottomBack">На главную</button>
+
+        ${next ? `<button id="bottomNext">Следующая глава</button>` : ""}
+
+      </div>
+
+    `;
+
+    document.getElementById("backButton").onclick =
+
+      () => location.hash = "#/";
+
+    document.getElementById("bottomBack").onclick =
+
+      () => location.hash = "#/";
+
+    if (previous) {
+
+      document.getElementById("prevButton").onclick =
+
+        () => location.hash = "#/" + previous;
+
+    }
+
+    if (next) {
+
+      document.getElementById("nextButton").onclick =
+
+        () => location.hash = "#/" + next;
+
+      document.getElementById("bottomNext").onclick =
+
+        () => location.hash = "#/" + next;
+
+    }
+
+    const reader = document.getElementById("reader");
+
+    (chapter.pages || []).forEach((url,index) => {
+
+      const img = document.createElement("img");
+
+      img.src = url;
+
+      img.alt = "Страница " + (index + 1);
+
+      img.loading = index < 2 ? "eager" : "lazy";
+
+      reader.appendChild(img);
+
+    });
+
+    window.scrollTo(0,0);
+
+  } catch (error) {
+
+    app.innerHTML = `
+
+      <div class="container">
+
+        Ошибка загрузки: ${escapeHTML(error.message)}
+
+      </div>
+
+    `;
+
+  }
 
 }
 
-// МАРШРУТЫ САЙТА
+// ======================================
+
+// 5. ВХОД АДМИНИСТРАТОРА
+
+// ======================================
+
+function adminLogin(message = "") {
+
+  app.innerHTML = `
+
+    <div class="container">
+
+      <div class="panel">
+
+        <h2>Вход автора 🔐</h2>
+
+        <label>Электронная почта</label>
+
+        <input id="email" type="email" placeholder="Почта администратора">
+
+        <label>Пароль</label>
+
+        <input id="password" type="password" placeholder="Пароль">
+
+        <button id="loginButton">Войти</button>
+
+        <div class="status" id="status">${escapeHTML(message)}</div>
+
+      </div>
+
+    </div>
+
+  `;
+
+  document.getElementById("loginButton").onclick = async () => {
+
+    const email = document.getElementById("email").value.trim();
+
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+
+      setStatus("Заполни почту и пароль.");
+
+      return;
+
+    }
+
+    try {
+
+      setStatus("Выполняю вход...");
+
+      await signInWithEmailAndPassword(auth,email,password);
+
+      if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+
+        await signOut(auth);
+
+        setStatus("У этого аккаунта нет прав автора.");
+
+        return;
+
+      }
+
+      adminPanel();
+
+    } catch (error) {
+
+      setStatus("Ошибка входа: " + error.message);
+
+    }
+
+  };
+
+}
+
+// ======================================
+
+// 6. АДМИН-ПАНЕЛЬ
+
+// ======================================
+
+function adminPanel() {
+
+  if (!isAdmin()) {
+
+    adminLogin("Войди под аккаунтом администратора.");
+
+    return;
+
+  }
+
+  selectedFiles = [];
+
+  app.innerHTML = `
+
+    <div class="container">
+
+      <div class="panel">
+
+        <h2>Панель автора ♡</h2>
+
+        <p class="muted">
+
+          Ты вошёл как ${escapeHTML(currentUser.email)}
+
+        </p>
+
+        <hr>
+
+        <h3>Опубликовать главу</h3>
+
+        <label>Номер главы</label>
+
+        <input id="chapterNumber" type="number" min="1" step="1" placeholder="Например: 1">
+
+        <label>Название главы</label>
+
+        <input id="chapterTitle" type="text" maxlength="100" placeholder="Например: Знакомство">
+
+        <label>Описание главы</label>
+
+        <textarea id="chapterDescription" maxlength="1000" placeholder="Описание (необязательно)"></textarea>
+
+        <label>Изображения страниц (до ${MAX_PAGES})</label>
+
+        <input id="chapterImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+
+        <div id="fileInfo" class="muted"></div>
+
+        <div id="preview" class="preview"></div>
+
+        <button id="publishButton">Опубликовать главу</button>
+
+        <div id="status" class="status"></div>
+
+        <hr>
+
+        <button class="secondary" id="refreshButton">Обновить список глав</button>
+
+        <button class="secondary" id="logoutButton">Выйти</button>
+
+      </div>
+
+      <div class="panel">
+
+        <h3>Управление главами</h3>
+
+        <div id="adminChapters">Загрузка...</div>
+
+      </div>
+
+    </div>
+
+  `;
+
+  document.getElementById("chapterImages").onchange = event => {
+
+    selectedFiles = Array.from(event.target.files || []);
+
+    const info = document.getElementById("fileInfo");
+
+    const preview = document.getElementById("preview");
+
+    if (selectedFiles.length > MAX_PAGES) {
+
+      selectedFiles = selectedFiles.slice(0,MAX_PAGES);
+
+      info.textContent = "Выбраны первые " + MAX_PAGES + " изображений.";
+
+    } else {
+
+      info.textContent = "Выбрано страниц: " + selectedFiles.length;
+
+    }
+
+    preview.innerHTML = "";
+
+    selectedFiles.forEach(file => {
+
+      const img = document.createElement("img");
+
+      const url = URL.createObjectURL(file);
+
+      img.src = url;
+
+      img.onload = () => URL.revokeObjectURL(url);
+
+      preview.appendChild(img);
+
+    });
+
+  };
+
+  document.getElementById("publishButton").onclick = publishChapter;
+
+  document.getElementById("refreshButton").onclick = loadAdminChapters;
+
+  document.getElementById("logoutButton").onclick = async () => {
+
+    await signOut(auth);
+
+    location.hash = "#/";
+
+  };
+
+  loadAdminChapters();
+
+}
+
+// ======================================
+
+// 7. ПУБЛИКАЦИЯ ГЛАВЫ
+
+// ======================================
+
+async function publishChapter() {
+
+  if (busy || !isAdmin()) return;
+
+  const number = Number(
+
+    document.getElementById("chapterNumber").value
+
+  );
+
+  const title =
+
+    document.getElementById("chapterTitle").value.trim();
+
+  const description =
+
+    document.getElementById("chapterDescription").value.trim();
+
+  if (!Number.isInteger(number) || number < 1) {
+
+    setStatus("Укажи правильный номер главы.");
+
+    return;
+
+  }
+
+  if (!selectedFiles.length) {
+
+    setStatus("Сначала выбери изображения страниц.");
+
+    return;
+
+  }
+
+  if (selectedFiles.length > MAX_PAGES) {
+
+    setStatus("Максимум " + MAX_PAGES + " страниц.");
+
+    return;
+
+  }
+
+  if (selectedFiles.some(file =>
+
+    !["image/jpeg","image/png","image/webp"].includes(file.type)
+
+  )) {
+
+    setStatus("Используй изображения JPG, PNG или WEBP.");
+
+    return;
+
+  }
+
+  if (selectedFiles.some(file => file.size > 10 * 1024 * 1024)) {
+
+    setStatus("Каждое изображение должно быть меньше 10 МБ.");
+
+    return;
+
+  }
+
+  const id = String(number);
+
+  const uploadedPaths = [];
+
+  setBusy(true);
+
+  try {
+
+    setStatus("Проверяю главу...");
+
+    const oldSnapshot = await get(ref(db,"chapters/" + id));
+
+    if (oldSnapshot.exists()) {
+
+      throw new Error("Глава с таким номером уже существует. Удали её или выбери другой номер.");
+
+    }
+
+    const pageUrls = [];
+
+    for (let i = 0; i < selectedFiles.length; i++) {
+
+      const file = selectedFiles[i];
+
+      setStatus(
+
+        "Загрузка страницы " + (i + 1) +
+
+        " из " + selectedFiles.length + "..."
+
+      );
+
+      const path =
+
+        "chapters/" + id + "/" + (i + 1) + "_" +
+
+        Date.now() + "_" + file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+      const fileRef = storageRef(storage,path);
+
+      await uploadBytes(fileRef,file,{
+
+        contentType:file.type
+
+      });
+
+      uploadedPaths.push(path);
+
+      const url = await getDownloadURL(fileRef);
+
+      pageUrls.push(url);
+
+    }
+
+    setStatus("Сохраняю информацию о главе...");
+
+    await set(ref(db,"chapters/" + id),{
+
+      title:title || "Глава " + id,
+
+      description:description,
+
+      pages:pageUrls,
+
+      storagePaths:uploadedPaths,
+
+      createdAt:Date.now()
+
+    });
+
+    setStatus("Глава " + id + " успешно опубликована!");
+
+    selectedFiles = [];
+
+    document.getElementById("chapterImages").value = "";
+
+    document.getElementById("fileInfo").textContent = "";
+
+    document.getElementById("preview").innerHTML = "";
+
+    document.getElementById("chapterNumber").value = "";
+
+    document.getElementById("chapterTitle").value = "";
+
+    document.getElementById("chapterDescription").value = "";
+
+    await loadAdminChapters();
+
+  } catch (error) {
+
+    // Если публикация не завершилась, удаляем уже загруженные файлы.
+
+    for (const path of uploadedPaths) {
+
+      try {
+
+        await deleteObject(storageRef(storage,path));
+
+      } catch (cleanupError) {
+
+        console.error("Не удалось удалить временный файл:",cleanupError);
+
+      }
+
+    }
+
+    setStatus("Ошибка публикации: " + error.message);
+
+  } finally {
+
+    setBusy(false);
+
+  }
+
+}
+
+// ======================================
+
+// 8. СПИСОК ГЛАВ В АДМИНКЕ
+
+// ======================================
+
+async function loadAdminChapters() {
+
+  if (!isAdmin()) return;
+
+  const box = document.getElementById("adminChapters");
+
+  if (!box) return;
+
+  box.textContent = "Загружаю...";
+
+  try {
+
+    const chapters = await getChapters();
+
+    const list = Object.entries(chapters)
+
+      .sort((a,b) => Number(a[0]) - Number(b[0]));
+
+    if (!list.length) {
+
+      box.textContent = "Глав пока нет.";
+
+      return;
+
+    }
+
+    box.innerHTML = list.map(([id,c]) => `
+
+      <div class="row">
+
+        <span>
+
+          <b>Глава ${escapeHTML(id)}</b><br>
+
+          <small class="muted">${escapeHTML(c.title || "")}</small>
+
+        </span>
+
+        <button class="danger" data-delete="${escapeHTML(id)}">
+
+          Удалить
+
+        </button>
+
+      </div>
+
+    `).join("");
+
+    box.querySelectorAll("[data-delete]").forEach(button => {
+
+      button.onclick = () => deleteChapter(button.dataset.delete);
+
+    });
+
+  } catch (error) {
+
+    box.textContent = "Ошибка: " + error.message;
+
+  }
+
+}
+
+// ======================================
+
+// 9. УДАЛЕНИЕ ГЛАВЫ И ИЗОБРАЖЕНИЙ
+
+// ======================================
+
+async function deleteChapter(id) {
+
+  if (busy || !isAdmin()) return;
+
+  const confirmed = confirm(
+
+    "Ты действительно хочешь удалить главу " + id + "?"
+
+  );
+
+  if (!confirmed) return;
+
+  setBusy(true);
+
+  try {
+
+    const snapshot = await get(ref(db,"chapters/" + id));
+
+    if (!snapshot.exists()) {
+
+      throw new Error("Глава уже удалена.");
+
+    }
+
+    const chapter = snapshot.val();
+
+    // Удаляем изображения из Firebase Storage.
+
+    for (const path of (chapter.storagePaths || [])) {
+
+      try {
+
+        await deleteObject(storageRef(storage,path));
+
+      } catch (error) {
+
+        console.warn("Не удалось удалить изображение:",path,error);
+
+      }
+
+    }
+
+    // Удаляем запись главы из базы.
+
+    await remove(ref(db,"chapters/" + id));
+
+    setStatus("Глава " + id + " удалена.");
+
+    await loadAdminChapters();
+
+  } catch (error) {
+
+    setStatus("Ошибка удаления: " + error.message);
+
+  } finally {
+
+    setBusy(false);
+
+  }
+
+}
+
+// ======================================
+
+// 10. МАРШРУТИЗАЦИЯ
+
+// ======================================
 
 async function route() {
 
@@ -508,7 +1282,15 @@ async function route() {
 
   if (hash === "#/admin") {
 
-    adminLogin();
+    if (isAdmin()) {
+
+      adminPanel();
+
+    } else {
+
+      adminLogin();
+
+    }
 
     return;
 
@@ -528,9 +1310,35 @@ async function route() {
 
 }
 
-window.addEventListener("hashchange", route);
+document.getElementById("homeButton").onclick = () => {
 
-route();
+  location.hash = "#/";
+
+};
+
+window.addEventListener("hashchange",route);
+
+// ======================================
+
+// 11. СОСТОЯНИЕ АВТОРИЗАЦИИ
+
+// ======================================
+
+onAuthStateChanged(auth, user => {
+
+  currentUser = user;
+
+  if (user && !isAdmin()) {
+
+    signOut(auth);
+
+    return;
+
+  }
+
+  route();
+
+});
 
 </script>
 
