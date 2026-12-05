@@ -7,45 +7,70 @@
 <meta name="google" content="notranslate">
 <title>Любофь</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0b10;--card:#16161f;--ink:#f1ede4;--mute:#9a97a3;--accent:#ff5c8a}
-*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0a0a0f;--card:#15151e;--card2:#1d1d29;--ink:#f3eee6;--mute:#9b98a8;--accent:#ff5c8a;--accent2:#ffb36b;--line:#262633}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(11,11,16,.95);border-bottom:1px solid #1d1d28}
-#top .logo{font-weight:800;font-size:18px}
-#dots{border:0;background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer}
-#menu{display:none;position:fixed;right:12px;top:58px;z-index:30;background:var(--card);border:1px solid #2a2a38;border-radius:12px;min-width:210px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-#menu a{display:block;padding:14px 16px}
-#menu a+a{border-top:1px solid #2a2a38}
-.wrap{max-width:760px;margin:0 auto;padding:12px 16px 60px}
-header.hd{text-align:center;padding:20px 0 8px}
-h1{margin:0;font-size:34px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(10,10,15,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#top .logo{font-weight:800;font-size:19px;letter-spacing:.3px;background:linear-gradient(90deg,#fff,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#dots{border:0;background:var(--card2);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer}
+#menu{display:none;position:fixed;right:12px;top:58px;z-index:30;background:var(--card2);border:1px solid var(--line);border-radius:14px;min-width:220px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.65)}
+#menu a{display:block;padding:15px 18px}
+#menu a+a{border-top:1px solid var(--line)}
+.hero,.wrap,.note,.reader{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.spin{width:30px;height:30px;margin:80px auto;border:3px solid var(--card2);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hero{position:relative;overflow:hidden;text-align:center;padding:34px 16px 26px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-30px;z-index:-2;background:var(--cov,none) center/cover;filter:blur(30px) brightness(.5) saturate(1.4);transform:scale(1.15)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,15,.15) 0%,var(--bg) 100%)}
+.cover{display:block;width:50%;max-width:220px;margin:0 auto;border-radius:16px;box-shadow:0 20px 44px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.14)}
+h1{margin:18px 0 4px;font-size:40px;line-height:1.1;letter-spacing:-.5px}
 .sub{color:var(--mute);margin:6px 0 0}
-.cover{display:block;width:60%;max-width:260px;margin:18px auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;cursor:pointer}
-.list{display:grid;gap:10px;margin-top:22px}
-.ch{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:16px 18px;border-radius:12px;font-weight:600}
-.ch small{color:var(--mute);font-weight:400;white-space:nowrap;margin-left:10px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;font-size:13px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--accent),#ff8a5c);color:#fff;font-weight:700;padding:13px 26px;border-radius:999px;cursor:pointer;box-shadow:0 8px 22px rgba(255,92,138,.35);border:0;font-family:inherit}
+.btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line)}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 60px}
+.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:8px 2px 12px;font-weight:700}
+.list{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:16px;transition:transform .15s,border-color .15s}
+.ch:active{transform:scale(.98);border-color:var(--accent)}
+.num{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.tt{flex:1;min-width:0}
+.tt b{display:block;font-size:16px}
+.tt small{display:block;margin-top:2px;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.new{font-size:11px;font-weight:800;background:var(--accent);color:#fff;padding:3px 8px;border-radius:999px}
+.arr{color:var(--mute);font-size:22px}
 .reader{max-width:760px;margin:0 auto}
 .reader img{display:block;width:100%;height:auto;min-height:200px;background:#111}
-.bar{position:sticky;top:61px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:rgba(11,11,16,.92)}
-.bar a{padding:8px 14px;border-radius:999px;background:var(--card);font-size:15px}
-.bar a.off{opacity:.35;pointer-events:none}
-.note{max-width:760px;margin:0 auto;padding:14px 16px;color:var(--ink);white-space:pre-wrap;line-height:1.5}
-.end{text-align:center;padding:30px 16px 60px}
+.bar{position:sticky;top:61px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:rgba(10,10,15,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bar a{padding:8px 14px;border-radius:999px;background:var(--card2);font-size:14px;font-weight:600}
+.bar a.mid{background:none;color:var(--mute)}
+.bar a.off{opacity:.3;pointer-events:none}
+.note{max-width:760px;margin:0 auto;padding:18px 16px 14px}
+.note .nt{font-size:22px;font-weight:800}
+.note .nt span{color:var(--accent2)}
+.note p{margin:10px 0 0;color:#d9d4ca;white-space:pre-wrap;line-height:1.55}
+.end{text-align:center;padding:34px 16px 70px}
+.endbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
 .mute{color:var(--mute);text-align:center;padding:40px 16px}
-.adm label{display:block;font-size:14px;color:var(--mute);margin-top:12px}
-.adm input[type=text],.adm input[type=password],.adm input[type=number],.adm input[type=file],.adm textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2a2a38;background:var(--card);color:var(--ink);font-size:16px;margin:4px 0;font-family:inherit}
+.wrap.adm{width:calc(100% - 24px);max-width:640px;margin:16px auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 26px}
+.adm label{display:block;font-size:13px;color:var(--mute);margin-top:14px;font-weight:600}
+.adm input[type=text],.adm input[type=password],.adm input[type=number],.adm input[type=file],.adm textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;margin:5px 0;font-family:inherit}
+.adm input:focus,.adm textarea:focus{outline:2px solid var(--accent)}
 .adm textarea{min-height:100px;resize:vertical}
-.row{display:flex;align-items:center;gap:8px;background:var(--card);padding:8px;border-radius:10px;margin-top:6px}
-.row img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+.row{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:12px;margin-top:6px}
+.row img{width:44px;height:44px;object-fit:cover;border-radius:8px}
 .row span{flex:1;font-size:13px;word-break:break-all}
-.row button{border:0;background:#2a2a38;color:#fff;border-radius:8px;padding:8px 10px;font-size:16px}
+.row button{border:0;background:var(--card2);color:#fff;border-radius:8px;padding:8px 11px;font-size:16px}
 #log{white-space:pre-wrap;color:var(--mute);margin-top:14px;font-size:14px}
 </style>
 </head>
 <body>
+<div id="prog"></div>
 <div id="top"><a class="logo" id="logo" href="#/">Любофь</a><button id="dots" aria-label="Меню">⋯</button></div>
 <div id="menu"><a href="#/">🏠 Главная</a><a href="#/admin">🔑 Вход для автора</a></div>
 <div id="app"></div>
@@ -64,6 +89,7 @@ var EXTS = ["jpg","jpeg","png","webp"];
 var BASE = "chapters/";
 var app = document.getElementById("app");
 var files = [];
+var inReader = false;
 
 function $(i){ return document.getElementById(i); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -140,19 +166,26 @@ function imgUrls(c){
 /* ===== главная ===== */
 async function home(){
   document.title = SITE_TITLE;
-  app.innerHTML = '<div class="mute">Загрузка…</div>';
+  app.innerHTML = '<div class="spin"></div>';
   var list = await loadChapters();
-  var h = '<div class="wrap"><header class="hd"><h1>' + esc(SITE_TITLE) + '</h1><p class="sub">' + esc(SUBTITLE) + '</p></header>';
+  var cov = list.length ? imgUrls(list[0])[0] : "";
+  var h = '<div class="hero"' + (cov ? ' style="--cov:url(' + cov + ')"' : '') + '>' +
+    (cov ? '<img class="cover" src="' + cov + '" alt="">' : '') +
+    '<h1>' + esc(SITE_TITLE) + '</h1><p class="sub">' + esc(SUBTITLE) + '</p>';
   if(!list.length){
-    app.innerHTML = h + '<p class="mute">Глав пока нет.</p></div>';
+    app.innerHTML = h + '</div><p class="mute">Глав пока нет.</p>';
     return;
   }
-  var first = imgUrls(list[0])[0];
-  if(first) h += '<img class="cover" src="' + first + '" alt="">';
+  var total = 0;
+  list.forEach(function(c){ total += imgUrls(c).length; });
   var last = ls("last"), cont = list.some(function(c){ return c.n === last; });
-  h += '<p style="text-align:center"><a class="btn" href="#/' + (cont ? last : list[0].n) + '">' + (cont ? "Продолжить: " + last + " глава" : "Читать с начала") + '</a></p><div class="list">';
-  list.forEach(function(c){
-    h += '<a class="ch" href="#/' + c.n + '"><span>' + c.n + ' глава' + (c.title ? ' — ' + esc(c.title) : '') + '</span><small>читать →</small></a>';
+  h += '<div class="chips"><span class="chip">📖 Глав: ' + list.length + '</span><span class="chip">🖼 Страниц: ' + total + '</span></div>' +
+    '<p style="margin:20px 0 0"><a class="btn" href="#/' + (cont ? last : list[0].n) + '">' + (cont ? "Продолжить: " + last + " глава" : "Читать с начала") + '</a></p></div>' +
+    '<div class="wrap"><h2 class="sec">Главы</h2><div class="list">';
+  list.forEach(function(c, i){
+    var sub = c.title ? esc(c.title) : imgUrls(c).length + " стр.";
+    h += '<a class="ch" href="#/' + c.n + '"><span class="num">' + c.n + '</span><span class="tt"><b>' + c.n + ' глава</b><small>' + sub + '</small></span>' +
+      (list.length > 1 && i === list.length - 1 ? '<span class="new">NEW</span>' : '') + '<span class="arr">›</span></a>';
   });
   app.innerHTML = h + '</div></div>';
   window.scrollTo(0, 0);
@@ -160,7 +193,7 @@ async function home(){
 
 /* ===== чтение главы ===== */
 async function read(n){
-  app.innerHTML = '<div class="mute">Загрузка главы…</div>';
+  app.innerHTML = '<div class="spin"></div>';
   var list = await loadChapters(), idx = -1;
   list.forEach(function(c, i){ if(c.n === n) idx = i; });
   if(idx < 0){
@@ -170,15 +203,18 @@ async function read(n){
   var c = list[idx], prev = list[idx - 1], next = list[idx + 1];
   document.title = c.n + " глава — " + SITE_TITLE;
   ls("last", c.n);
-  var h = '<div class="bar"><a href="#/' + (prev ? prev.n : '') + '" class="' + (prev ? '' : 'off') + '">← Назад</a><a href="#/">Главы</a><a href="#/' + (next ? next.n : '') + '" class="' + (next ? '' : 'off') + '">Дальше →</a></div>';
-  h += '<div class="note"><b>' + c.n + ' глава' + (c.title ? ' — ' + esc(c.title) : '') + '</b>' + (c.text ? '\n\n' + esc(c.text) : '') + '</div><div class="reader">';
+  var h = '<div class="bar"><a href="#/' + (prev ? prev.n : '') + '" class="' + (prev ? '' : 'off') + '">‹ Назад</a><a class="mid" href="#/">' + c.n + ' глава</a><a href="#/' + (next ? next.n : '') + '" class="' + (next ? '' : 'off') + '">Дальше ›</a></div>';
+  h += '<div class="note"><div class="nt">' + c.n + ' глава' + (c.title ? '<span> — ' + esc(c.title) + '</span>' : '') + '</div>' + (c.text ? '<p>' + esc(c.text) + '</p>' : '') + '</div><div class="reader">';
   imgUrls(c).forEach(function(u, i){
     h += '<img src="' + u + '" alt="Страница ' + (i + 1) + '"' + (i > 2 ? ' loading="lazy"' : '') + '>';
   });
-  h += '</div><div class="end"><p>Конец ' + c.n + ' главы</p>' +
-       (next ? '<a class="btn" href="#/' + next.n + '">Следующая глава →</a>' : '<p class="sub">Следующая глава скоро!</p>') + '</div>';
+  h += '</div><div class="end"><p class="sub">Конец ' + c.n + ' главы</p><div class="endbtns">' +
+       (prev ? '<a class="btn ghost" href="#/' + prev.n + '">‹ Предыдущая</a>' : '') +
+       (next ? '<a class="btn" href="#/' + next.n + '">Следующая глава ›</a>' : '<span class="sub">Следующая глава скоро!</span>') +
+       '</div><p><a class="sub" href="#/">Все главы</a></p></div>';
   app.innerHTML = h;
   window.scrollTo(0, 0);
+  inReader = true;
 }
 
 /* ===== вход и загрузка глав (только по длинному паролю = токену GitHub) ===== */
@@ -409,11 +445,18 @@ async function upload(){
 /* ===== переходы по страницам ===== */
 function route(){
   $("menu").style.display = "none";
+  inReader = false;
   if(location.hash === "#/setup"){ setup(); return; }
   if(location.hash === "#/admin"){ if(session()) adminPanel(); else adminLogin(); return; }
   var m = location.hash.match(/^#\/(\d+)$/);
   if(m) read(+m[1]); else home();
 }
+window.addEventListener("scroll", function(){
+  var p = $("prog");
+  if(!inReader){ p.style.width = "0"; return; }
+  var d = document.documentElement, m = d.scrollHeight - window.innerHeight;
+  p.style.width = (m > 0 ? Math.min(100, window.scrollY / m * 100) : 0) + "%";
+}, {passive:true});
 window.addEventListener("hashchange", route);
 route();
 </script>
