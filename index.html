@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="google" content="notranslate">
 <title>Любофь</title>
 <style>
-:root{--bg:#0b0b10;--card:#16161f;--ink:#f1ede4;--mute:#9a97a3;--accent:#ff5c8a}
+:root{color-scheme:dark;--bg:#0b0b10;--card:#16161f;--ink:#f1ede4;--mute:#9a97a3;--accent:#ff5c8a}
 *{box-sizing:border-box}
+html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 #top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(11,11,16,.95);border-bottom:1px solid #1d1d28}
@@ -51,6 +54,11 @@ h1{margin:0;font-size:34px}
 var SITE_TITLE = "Любофь";
 var SUBTITLE = "Манхва · читай онлайн";
 var MAX_PAGES = 100;
+/* Код доступа: страница #/setup выдаст длинную строку, вставь её между кавычками */
+var VAULT = "";
+/* Если сайт не на github.io, впиши свой ник и репозиторий. Иначе оставь пустыми */
+var OWNER = "";
+var REPO = "";
 /* ===================== */
 var EXTS = ["jpg","jpeg","png","webp"];
 var BASE = "chapters/";
@@ -203,25 +211,86 @@ async function need(p, what){
 }
 function log(t){ var e = $("log"); if(e) e.textContent = t; }
 
+/* ===== шифрование: токен лежит в коде только в зашифрованном виде ===== */
+function b64e(buf){ var s = "", a = new Uint8Array(buf); for(var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+function b64d(str){ var s = atob(str), a = new Uint8Array(s.length); for(var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+async function deriveKey(pw, salt){
+  var km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt:salt, iterations:400000, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["encrypt", "decrypt"]);
+}
+async function vaultEncrypt(pw, text){
+  var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  var key = await deriveKey(pw, salt);
+  var ct = new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, key, new TextEncoder().encode(text)));
+  var out = new Uint8Array(28 + ct.length);
+  out.set(salt, 0); out.set(iv, 16); out.set(ct, 28);
+  return b64e(out);
+}
+async function vaultDecrypt(pw, vault){
+  var all = b64d(vault), salt = all.slice(0, 16), iv = all.slice(16, 28), ct = all.slice(28);
+  var key = await deriveKey(pw, salt);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:iv}, key, ct));
+}
+function genPassword(n){
+  var chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789", out = "", r = new Uint32Array(n);
+  crypto.getRandomValues(r);
+  for(var i = 0; i < n; i++) out += chars[r[i] % chars.length];
+  return out;
+}
+
+/* ===== вход: нужен только пароль ===== */
 function adminLogin(msg){
   document.title = "Вход — " + SITE_TITLE;
-  var g = guessRepo();
   app.innerHTML = '<div class="wrap adm"><h1 style="font-size:26px">Вход для автора</h1>' +
-    '<p class="sub">Введи свой длинный пароль (токен GitHub). Без него выкладывать главы нельзя.</p>' +
-    '<label>Пароль</label><input id="tk" type="password" autocomplete="off">' +
-    '<label>Ник на GitHub</label><input id="ow" type="text" value="' + esc(g.owner) + '">' +
-    '<label>Репозиторий</label><input id="rp" type="text" value="' + esc(g.repo) + '">' +
+    '<p class="sub">Введи свой пароль. Без него выкладывать главы нельзя.</p>' +
+    '<label>Пароль</label><input id="tk" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
     '<p style="text-align:center;margin-top:18px"><button class="btn" id="in" style="border:0;font-size:17px">Войти</button></p>' +
-    '<div id="log">' + esc(msg || "") + '</div></div>';
-  $("in").onclick = async function(){
-    var s = {token:$("tk").value.trim(), owner:$("ow").value.trim(), repo:$("rp").value.trim()};
-    if(!s.token || !s.owner || !s.repo){ log("Заполни пароль, ник и репозиторий."); return; }
-    log("Проверяю…");
-    var r = await gh(s.token, "GET", "/repos/" + s.owner + "/" + s.repo);
-    if(!r.ok){ log("Не подошло: " + r.status + " " + (r.json.message || "") + "\nПроверь пароль, ник и название репозитория."); return; }
-    if(r.json.permissions && r.json.permissions.push === false){ log("У этого пароля нет права записи."); return; }
-    session(s);
+    '<div id="log">' + esc(msg || "") + '</div>' +
+    (VAULT ? '' : '<p class="sub">Свой пароль ещё не настроен: сейчас сюда можно ввести токен GitHub. Чтобы сделать пароль, открой <a href="#/setup" style="text-decoration:underline">настройку</a>.</p>') + '</div>';
+  async function go(){
+    var pw = $("tk").value.trim();
+    if(!pw){ log("Введи пароль."); return; }
+    var g = guessRepo(), owner = OWNER || g.owner, repo = REPO || g.repo;
+    if(!owner || !repo){ log("Не могу определить репозиторий. Впиши OWNER и REPO в начале кода."); return; }
+    var token = pw;
+    if(VAULT){
+      if(!window.crypto || !crypto.subtle){ log("Этот браузер не умеет проверять пароль. Открой сайт в Safari или Chrome."); return; }
+      log("Проверяю пароль…");
+      try{ token = await vaultDecrypt(pw, VAULT); }catch(e){ log("Неверный пароль."); return; }
+    }
+    log("Входим…");
+    var r = await gh(token, "GET", "/repos/" + owner + "/" + repo);
+    if(!r.ok){ log("Пароль верный, но GitHub не пустил: " + r.status + " " + (r.json.message || "") + "\nВозможно, токен устарел или у него нет доступа к репозиторию."); return; }
+    if(r.json.permissions && r.json.permissions.push === false){ log("У этого доступа нет права записи."); return; }
+    session({token:token, owner:owner, repo:repo});
     adminPanel();
+  }
+  $("in").onclick = go;
+  $("tk").onkeydown = function(e){ if(e.key === "Enter") go(); };
+}
+
+/* ===== настройка пароля (делается один раз) ===== */
+function setup(){
+  document.title = "Настройка — " + SITE_TITLE;
+  app.innerHTML = '<div class="wrap adm"><h1 style="font-size:26px">Настройка пароля</h1>' +
+    '<p class="sub">Вставь токен GitHub (право Contents: Read and write). Страница придумает длинный пароль и выдаст код, который нужно вставить в index.html.</p>' +
+    '<label>Токен GitHub</label><input id="st" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
+    '<label>Свой пароль (необязательно, от 16 символов; пусто = придумать самой)</label><input id="sp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
+    '<p style="text-align:center;margin-top:18px"><button class="btn" id="mk" style="border:0;font-size:17px">Создать</button></p>' +
+    '<div id="log"></div><div id="res"></div></div>';
+  $("mk").onclick = async function(){
+    var tok = $("st").value.trim(), pw = $("sp").value.trim();
+    if(!tok){ log("Вставь токен GitHub."); return; }
+    if(pw && pw.length < 16){ log("Свой пароль должен быть не короче 16 символов."); return; }
+    if(!window.crypto || !crypto.subtle){ log("Открой эту страницу в Safari или Chrome."); return; }
+    if(!pw) pw = genPassword(24);
+    log("Создаю код…");
+    var v = await vaultEncrypt(pw, tok);
+    log("Готово. Сохрани пароль и вставь код в index.html.");
+    $("res").innerHTML = '<label>Твой пароль (сохрани в заметках)</label><textarea readonly id="o1">' + esc(pw) + '</textarea>' +
+      '<label>Код для index.html (вставь между кавычками в строке var VAULT = "";)</label><textarea readonly id="o2">' + esc(v) + '</textarea>';
+    $("o1").onclick = function(){ this.select(); };
+    $("o2").onclick = function(){ this.select(); };
   };
 }
 
@@ -340,6 +409,7 @@ async function upload(){
 /* ===== переходы по страницам ===== */
 function route(){
   $("menu").style.display = "none";
+  if(location.hash === "#/setup"){ setup(); return; }
   if(location.hash === "#/admin"){ if(session()) adminPanel(); else adminLogin(); return; }
   var m = location.hash.match(/^#\/(\d+)$/);
   if(m) read(+m[1]); else home();
