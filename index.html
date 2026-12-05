@@ -1,1347 +1,1331 @@
 <!DOCTYPE html>
-
 <html lang="ru">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="color-scheme" content="dark">
-
-<title>Любофь ♡</title>
-
-<style>
-
-:root {
-
-  --bg:#0a0a0f;
-
-  --card:#15151e;
-
-  --card2:#20202c;
-
-  --text:#f3eee6;
-
-  --muted:#9b98a8;
-
-  --pink:#ff5c8a;
-
-  --line:#30303d;
-
-}
-
-* { box-sizing:border-box; }
-
-body {
-
-  margin:0;
-
-  background:var(--bg);
-
-  color:var(--text);
-
-  font-family:Arial,sans-serif;
-
-}
-
-button,input,textarea { font:inherit; }
-
-button {
-
-  border:0;
-
-  border-radius:10px;
-
-  padding:11px 17px;
-
-  background:var(--pink);
-
-  color:white;
-
-  font-weight:bold;
-
-  cursor:pointer;
-
-}
-
-button:disabled { opacity:.5; cursor:not-allowed; }
-
-header {
-
-  position:sticky;
-
-  top:0;
-
-  z-index:5;
-
-  display:flex;
-
-  justify-content:space-between;
-
-  align-items:center;
-
-  padding:15px 18px;
-
-  background:#101018;
-
-  border-bottom:1px solid var(--line);
-
-}
-
-.logo {
-
-  color:var(--pink);
-
-  font-size:25px;
-
-  font-weight:900;
-
-  text-decoration:none;
-
-}
-
-.container {
-
-  width:min(760px,100%);
-
-  margin:auto;
-
-  padding:20px 16px 60px;
-
-}
-
-.hero {
-
-  text-align:center;
-
-  padding:45px 15px 30px;
-
-}
-
-.hero h1 {
-
-  font-size:43px;
-
-  margin:0 0 10px;
-
-}
-
-.muted { color:var(--muted); }
-
-.card {
-
-  background:var(--card);
-
-  border:1px solid var(--line);
-
-  border-radius:15px;
-
-  padding:17px;
-
-  margin:12px 0;
-
-}
-
-.chapter {
-
-  display:flex;
-
-  align-items:center;
-
-  gap:14px;
-
-  padding:15px;
-
-  margin:11px 0;
-
-  background:var(--card);
-
-  border:1px solid var(--line);
-
-  border-radius:14px;
-
-  color:white;
-
-  text-decoration:none;
-
-}
-
-.chapter-number {
-
-  display:grid;
-
-  place-items:center;
-
-  min-width:46px;
-
-  height:46px;
-
-  border-radius:12px;
-
-  background:var(--pink);
-
-  font-weight:bold;
-
-}
-
-.chapter-info { flex:1; min-width:0; }
-
-.chapter-info small {
-
-  display:block;
-
-  color:var(--muted);
-
-  margin-top:5px;
-
-}
-
-.reader img {
-
-  display:block;
-
-  width:100%;
-
-  height:auto;
-
-}
-
-.panel {
-
-  background:var(--card);
-
-  border:1px solid var(--line);
-
-  border-radius:16px;
-
-  padding:20px;
-
-  margin:20px auto;
-
-}
-
-label {
-
-  display:block;
-
-  color:var(--muted);
-
-  font-size:14px;
-
-  margin:15px 0 7px;
-
-}
-
-input,textarea {
-
-  width:100%;
-
-  padding:12px;
-
-  background:var(--bg);
-
-  color:white;
-
-  border:1px solid var(--line);
-
-  border-radius:10px;
-
-}
-
-textarea { min-height:90px; resize:vertical; }
-
-.status {
-
-  white-space:pre-wrap;
-
-  color:var(--muted);
-
-  font-size:14px;
-
-  margin-top:14px;
-
-}
-
-.secondary { background:var(--card2); }
-
-.danger { background:#a83250; }
-
-.row {
-
-  display:flex;
-
-  align-items:center;
-
-  gap:10px;
-
-  padding:10px;
-
-  margin:8px 0;
-
-  background:var(--bg);
-
-  border:1px solid var(--line);
-
-  border-radius:10px;
-
-}
-
-.row span { flex:1; }
-
-.row button { padding:9px 12px; }
-
-.nav {
-
-  display:flex;
-
-  gap:8px;
-
-  flex-wrap:wrap;
-
-  margin:15px 0;
-
-}
-
-.nav button { background:var(--card2); }
-
-.preview {
-
-  display:grid;
-
-  grid-template-columns:repeat(3,1fr);
-
-  gap:8px;
-
-  margin-top:12px;
-
-}
-
-.preview img {
-
-  width:100%;
-
-  aspect-ratio:3/4;
-
-  object-fit:cover;
-
-  border-radius:8px;
-
-}
-
-hr { border:0; border-top:1px solid var(--line); margin:20px 0; }
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>любофь манхва</title>
+  <style>
+    :root {
+      --bg: #13080e;
+      --bg-soft: #1d0d16;
+      --surface: #26111d;
+      --surface-hover: #311626;
+      --border: rgba(244, 114, 182, 0.22);
+      --border-strong: rgba(244, 114, 182, 0.42);
+      --text: #fdf2f8;
+      --text-muted: #d6a6c0;
+      --accent: #ec4899;
+      --accent-soft: rgba(236, 72, 153, 0.16);
+      --accent-grad: linear-gradient(135deg, #f472b6, #db2777);
+      --danger: #fb7185;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-anchor: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #26101c 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(19, 8, 14, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+      user-select: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent-grad);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+
+    /* Three dots menu */
+    .menu-wrap {
+      position: relative;
+      flex-shrink: 0;
+      z-index: 120;
+    }
+
+    .dots-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .dots-btn:hover,
+    .dots-btn[aria-expanded="true"] {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .dots-btn:active {
+      transform: scale(0.95);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 130;
+    }
+
+    .dropdown-menu.open {
+      display: block;
+      animation: popIn 0.14s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .dropdown-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .dropdown-item:hover {
+      background: var(--accent-soft);
+      color: #f9a8d4;
+    }
+
+    .dot-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Progress bar in reader */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-track.visible {
+      display: block;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--accent-grad);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Containers */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Hero / Catalog */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: #f9a8d4;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .stats-pill strong {
+      color: var(--text);
+    }
+
+    /* Chapters Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .chapter-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .chapter-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: #f9a8d4;
+    }
+
+    .chapter-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Empty state */
+    .empty-box {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 20px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .empty-box h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .empty-box p {
+      margin: 0 auto;
+      max-width: 340px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Reader View */
+    .reader-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .reader-title {
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .reader-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-grad);
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-danger {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.35);
+      color: #fda4af;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(251, 113, 133, 0.24);
+    }
+
+    /* Manhwa Vertical Strip */
+    .manhwa-feed {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: pan-y;
+    }
+
+    .panel-item {
+      width: 100%;
+      background: #0d060a;
+      contain: layout style paint;
+      overflow: hidden;
+    }
+
+    .panel-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      opacity: 0;
+      transition: opacity 0.22s ease-out;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .panel-item img.loaded {
+      opacity: 1;
+    }
+
+    /* Short black line divider between panels */
+    .panel-divider {
+      width: 100%;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .panel-divider-line {
+      width: 96px;
+      height: 4px;
+      border-radius: 999px;
+      background: #050204;
+      box-shadow: 0 0 0 1px rgba(244, 114, 182, 0.24);
+    }
+
+    .reader-footer {
+      max-width: 680px;
+      margin: 24px auto 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Admin Panel */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .upload-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 20px 14px;
+      text-align: center;
+      background: rgba(236, 72, 153, 0.05);
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .upload-zone:hover {
+      background: rgba(236, 72, 153, 0.1);
+    }
+
+    .upload-zone p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Preview thumbnails in Admin */
+    .thumbs-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .thumb-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .thumb-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #0d060a;
+    }
+
+    .thumb-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .thumb-idx {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .admin-chapter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 6, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+    }
+
+    .modal-box p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .error-msg {
+      color: #fda4af;
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-
-  <a class="logo" href="#/">Любофь ♡</a>
-
-  <button id="homeButton">Главная</button>
-
-</header>
-
-<main id="app">
-
-  <div class="hero">Загрузка...</div>
-
-</main>
-
-<script type="module">
-
-// ======================================
-
-// 1. FIREBASE НАСТРОЙКИ
-
-// ======================================
-
-import { initializeApp } from
-
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
-
-  getDatabase,
-
-  ref,
-
-  get,
-
-  set,
-
-  remove
-
-} from
-
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-import {
-
-  getStorage,
-
-  ref as storageRef,
-
-  uploadBytes,
-
-  getDownloadURL,
-
-  deleteObject
-
-} from
-
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-
-import {
-
-  getAuth,
-
-  signInWithEmailAndPassword,
-
-  signOut,
-
-  onAuthStateChanged
-
-} from
-
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-const firebaseConfig = {
-
-  apiKey: "ТВОЙ_API_KEY",
-
-  authDomain: "ТВОЙ_PROJECT.firebaseapp.com",
-
-  databaseURL: "ТВОЙ_DATABASE_URL",
-
-  projectId: "ТВОЙ_PROJECT_ID",
-
-  storageBucket: "ТВОЙ_STORAGE_BUCKET",
-
-  messagingSenderId: "ТВОЙ_SENDER_ID",
-
-  appId: "ТВОЙ_APP_ID"
-
-};
-
-// Почта администратора из Firebase Authentication
-
-const ADMIN_EMAIL = "ТВОЯ_ПОЧТА";
-
-const firebaseApp = initializeApp(firebaseConfig);
-
-const db = getDatabase(firebaseApp);
-
-const storage = getStorage(firebaseApp);
-
-const auth = getAuth(firebaseApp);
-
-const app = document.getElementById("app");
-
-let selectedFiles = [];
-
-let currentUser = null;
-
-let busy = false;
-
-const MAX_PAGES = 100;
-
-// ======================================
-
-// 2. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-
-// ======================================
-
-function escapeHTML(value) {
-
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-
-    "&":"&amp;",
-
-    "<":"&lt;",
-
-    ">":"&gt;",
-
-    '"':"&quot;",
-
-    "'":"&#39;"
-
-  }[c]));
-
-}
-
-function isAdmin() {
-
-  return !!currentUser &&
-
-    currentUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-
-}
-
-function setStatus(message) {
-
-  const status = document.getElementById("status");
-
-  if (status) status.textContent = message;
-
-}
-
-function setBusy(value) {
-
-  busy = value;
-
-  document.querySelectorAll("button").forEach(button => {
-
-    if (button.dataset.allowBusy !== "true") {
-
-      button.disabled = value;
-
-    }
-
-  });
-
-}
-
-async function getChapters() {
-
-  const snapshot = await get(ref(db, "chapters"));
-
-  return snapshot.exists() ? snapshot.val() : {};
-
-}
-
-// ======================================
-
-// 3. ГЛАВНАЯ СТРАНИЦА
-
-// ======================================
-
-async function home() {
-
-  app.innerHTML = `
-
-    <section class="hero">
-
-      <h1>Любофь ♡</h1>
-
-      <p class="muted">Манхва · читай онлайн</p>
-
-    </section>
-
-    <section class="container">
-
-      <h2>Все главы</h2>
-
-      <div id="chapterList" class="muted">Загрузка глав...</div>
-
-    </section>
-
-  `;
-
-  try {
-
-    const chapters = await getChapters();
-
-    const list = Object.entries(chapters)
-
-      .sort((a,b) => Number(a[0]) - Number(b[0]));
-
-    const box = document.getElementById("chapterList");
-
-    if (!box) return;
-
-    if (!list.length) {
-
-      box.innerHTML = "Пока нет опубликованных глав.";
-
-      return;
-
-    }
-
-    box.innerHTML = list.map(([id,c]) => `
-
-      <a class="chapter" href="#/${encodeURIComponent(id)}">
-
-        <span class="chapter-number">${escapeHTML(id)}</span>
-
-        <span class="chapter-info">
-
-          <b>${escapeHTML(c.title || "Глава " + id)}</b>
-
-          <small>${(c.pages || []).length} страниц</small>
-
-        </span>
-
-        <span>›</span>
-
-      </a>
-
-    `).join("");
-
-  } catch (error) {
-
-    document.getElementById("chapterList").textContent =
-
-      "Не удалось загрузить главы: " + error.message;
-
-  }
-
-}
-
-// ======================================
-
-// 4. ЧТЕНИЕ ГЛАВ
-
-// ======================================
-
-async function readChapter(id) {
-
-  app.innerHTML = `
-
-    <div class="container">
-
-      <p class="muted">Загружаю главу...</p>
-
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHomeBtn" title="На главную">
+        <div class="brand-icon">📖</div>
+        <div class="brand-title">любофь манхва</div>
+      </div>
+
+      <div class="menu-wrap" id="menuWrap">
+        <button class="dots-btn" id="dotsBtn" type="button" aria-label="Меню" aria-expanded="false">⋮</button>
+        <div class="dropdown-menu" id="dropdownMenu" role="menu">
+          <button class="dropdown-item" id="adminMenuBtn" type="button" role="menuitem">
+            <span class="dot-indicator"></span>
+            <span>Админка</span>
+          </button>
+        </div>
+      </div>
     </div>
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
 
-  `;
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section class="view active" id="homeView">
+      <div class="badge">Каталог манхвы</div>
+      <h1>Главы для чтения</h1>
+      <p class="subtitle">Выберите главу из списка, чтобы открыть вертикальную ленту страниц.</p>
+      <div class="stats-pill">Доступно глав: <strong id="chapterCountLabel">0</strong></div>
 
-  try {
+      <div id="chaptersContainer"></div>
+    </section>
 
-    const chapters = await getChapters();
-
-    const chapter = chapters[id];
-
-    if (!chapter) {
-
-      app.innerHTML = `
-
-        <div class="container">
-
-          <h2>Глава не найдена</h2>
-
-          <button onclick="location.hash='#/'">На главную</button>
-
+    <!-- READER VIEW -->
+    <section class="view" id="readerView">
+      <div class="reader-bar">
+        <button class="btn" id="backToHomeBtn" type="button">← К главам</button>
+        <div>
+          <div class="reader-title" id="readerChapterTitle">Глава 1</div>
+          <div class="reader-sub" id="readerChapterSub">0 стр.</div>
         </div>
-
-      `;
-
-      return;
-
-    }
-
-    const ids = Object.keys(chapters)
-
-      .sort((a,b) => Number(a) - Number(b));
-
-    const index = ids.indexOf(id);
-
-    const previous = ids[index - 1];
-
-    const next = ids[index + 1];
-
-    app.innerHTML = `
-
-      <div class="container">
-
-        <div class="nav">
-
-          <button id="backButton">← Главная</button>
-
-          ${previous ? `<button id="prevButton">‹ Назад</button>` : ""}
-
-          ${next ? `<button id="nextButton">Дальше ›</button>` : ""}
-
+        <div style="display:flex; gap:6px;">
+          <button class="btn" id="prevChapTopBtn" type="button">Пред.</button>
+          <button class="btn" id="nextChapTopBtn" type="button">След.</button>
         </div>
-
-        <h2>Глава ${escapeHTML(id)}</h2>
-
-        <h3>${escapeHTML(chapter.title || "")}</h3>
-
-        <p class="muted">${escapeHTML(chapter.description || "")}</p>
-
       </div>
 
-      <div class="reader" id="reader"></div>
+      <div class="manhwa-feed" id="manhwaFeed"></div>
 
-      <div class="container">
+      <div class="reader-footer">
+        <button class="btn" id="prevChapBotBtn" type="button">← Предыдущая глава</button>
+        <button class="btn btn-primary" id="nextChapBotBtn" type="button">Следующая глава →</button>
+      </div>
+    </section>
 
-        <button id="bottomBack">На главную</button>
-
-        ${next ? `<button id="bottomNext">Следующая глава</button>` : ""}
-
+    <!-- ADMIN VIEW -->
+    <section class="view" id="adminView">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+        <h1 style="margin:0;">Панель администратора</h1>
+        <button class="btn" id="exitAdminBtn" type="button">На главную</button>
       </div>
 
-    `;
+      <div class="card">
+        <h2 id="formHeading">Добавить новую главу</h2>
 
-    document.getElementById("backButton").onclick =
+        <div class="form-group">
+          <label for="chapterNumberInput">Номер главы (1, 2, 3...)</label>
+          <input type="number" id="chapterNumberInput" min="1" step="1" placeholder="Например: 1" />
+        </div>
 
-      () => location.hash = "#/";
+        <div class="form-group">
+          <label>Картинки главы (до 1000 штук — сохраняются строго в порядке выбора)</label>
+          <div class="upload-zone" id="uploadZone">
+            <strong style="color:#f9a8d4;">+ Нажмите, чтобы выбрать фото</strong>
+            <p>Можно выделить сразу много изображений (PNG, JPG, WEBP)</p>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" multiple hidden />
+        </div>
 
-    document.getElementById("bottomBack").onclick =
+        <div style="display:flex; align-items:center; justify-content:space-between; font-size:13px; color:var(--text-muted); margin-top:8px;">
+          <span>Загружено страниц: <strong id="draftCountLabel" style="color:var(--text);">0</strong> / 1000</span>
+          <button class="btn" id="clearDraftPagesBtn" type="button" style="padding:5px 10px; font-size:12px;">Очистить фото</button>
+        </div>
 
-      () => location.hash = "#/";
+        <div class="thumbs-list" id="draftThumbsList"></div>
 
-    if (previous) {
+        <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="saveChapterBtn" type="button">Сохранить главу</button>
+          <button class="btn" id="cancelEditBtn" type="button" style="display:none;">Отменить редактирование</button>
+        </div>
+      </div>
 
-      document.getElementById("prevButton").onclick =
+      <div class="card">
+        <h2>Сохранённые главы</h2>
+        <div id="adminChaptersList"></div>
+      </div>
+    </section>
+  </main>
 
-        () => location.hash = "#/" + previous;
+  <!-- LOGIN MODAL -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-box">
+      <h3>Вход в админку</h3>
+      <p>Введите секретный код доступа для управления главами.</p>
+      <input type="password" id="adminCodeInput" placeholder="Код доступа" autocomplete="off" />
+      <div class="error-msg" id="loginErrorMsg">Неверный код доступа</div>
+      <div style="display:flex; gap:10px; margin-top:16px; justify-content:flex-end;">
+        <button class="btn" id="closeLoginModalBtn" type="button">Отмена</button>
+        <button class="btn btn-primary" id="submitLoginBtn" type="button">Войти</button>
+      </div>
+    </div>
+  </div>
 
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ADMIN_CODE = "ROZA88";
+    const MAX_PAGES = 1000;
+    const DB_NAME = "LyubofManhwaDB_v1";
+    const STORE_NAME = "chapters";
+
+    let db = null;
+    let chapters = [];
+    let isAdminUnlocked = false;
+    let currentChapterId = null;
+    let editingChapterId = null;
+    let draftPages = []; // { id, blob, url }
+
+    // Elements
+    const homeView = document.getElementById("homeView");
+    const readerView = document.getElementById("readerView");
+    const adminView = document.getElementById("adminView");
+    const dotsBtn = document.getElementById("dotsBtn");
+    const dropdownMenu = document.getElementById("dropdownMenu");
+    const menuWrap = document.getElementById("menuWrap");
+    const progressTrack = document.getElementById("progressTrack");
+    const progressFill = document.getElementById("progressFill");
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    if (next) {
-
-      document.getElementById("nextButton").onclick =
-
-        () => location.hash = "#/" + next;
-
-      document.getElementById("bottomNext").onclick =
-
-        () => location.hash = "#/" + next;
-
+    function normalizeCode(raw) {
+      return String(raw || "")
+        .replace(/[\s\u200B-\u200D\uFEFF]/g, "")
+        .toUpperCase();
     }
 
-    const reader = document.getElementById("reader");
+    // IndexedDB setup with safe memory fallback
+    function openDB() {
+      return new Promise((resolve) => {
+        if (!("indexedDB" in window)) {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+              database.createObjectStore(STORE_NAME, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
 
-    (chapter.pages || []).forEach((url,index) => {
+    function saveChapterToDB(chapterRecord) {
+      return new Promise((resolve) => {
+        if (!db) {
+          resolve(false);
+          return;
+        }
+        try {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          store.put(chapterRecord);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
 
-      const img = document.createElement("img");
+    function deleteChapterFromDB(id) {
+      return new Promise((resolve) => {
+        if (!db) {
+          resolve(false);
+          return;
+        }
+        try {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
 
-      img.src = url;
+    function loadChaptersFromDB() {
+      return new Promise((resolve) => {
+        if (!db) {
+          resolve([]);
+          return;
+        }
+        try {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).getAll();
+          req.onsuccess = () => {
+            const list = (req.result || []).map((ch) => ({
+              id: ch.id,
+              number: Number(ch.number),
+              createdAt: ch.createdAt || Date.now(),
+              pages: (ch.blobs || []).map((blob, idx) => ({
+                id: `${ch.id}_${idx}`,
+                blob,
+                url: URL.createObjectURL(blob)
+              }))
+            }));
+            list.sort((a, b) => a.number - b.number);
+            resolve(list);
+          };
+          req.onerror = () => resolve([]);
+        } catch {
+          resolve([]);
+        }
+      });
+    }
 
-      img.alt = "Страница " + (index + 1);
+    // Navigation
+    function switchView(viewName) {
+      homeView.classList.remove("active");
+      readerView.classList.remove("active");
+      adminView.classList.remove("active");
+      progressTrack.classList.remove("visible");
 
-      img.loading = index < 2 ? "eager" : "lazy";
+      if (viewName === "home") {
+        homeView.classList.add("active");
+        renderHome();
+      } else if (viewName === "reader") {
+        readerView.classList.add("active");
+        progressTrack.classList.add("visible");
+        updateScrollProgress();
+      } else if (viewName === "admin") {
+        adminView.classList.add("active");
+        renderAdminChapters();
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
-      reader.appendChild(img);
+    // Three dots menu logic
+    function toggleMenu(forceState) {
+      const next = typeof forceState === "boolean"
+        ? forceState
+        : !dropdownMenu.classList.contains("open");
+      dropdownMenu.classList.toggle("open", next);
+      dotsBtn.setAttribute("aria-expanded", String(next));
+    }
 
+    dotsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMenu();
     });
 
-    window.scrollTo(0,0);
+    document.addEventListener("click", (e) => {
+      if (!menuWrap.contains(e.target)) {
+        toggleMenu(false);
+      }
+    });
 
-  } catch (error) {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        toggleMenu(false);
+        document.getElementById("loginModal").classList.remove("open");
+      }
+    });
 
-    app.innerHTML = `
+    document.getElementById("brandHomeBtn").addEventListener("click", () => {
+      toggleMenu(false);
+      switchView("home");
+    });
 
-      <div class="container">
+    // Admin login flow
+    document.getElementById("adminMenuBtn").addEventListener("click", () => {
+      toggleMenu(false);
+      if (isAdminUnlocked) {
+        switchView("admin");
+      } else {
+        const modal = document.getElementById("loginModal");
+        const input = document.getElementById("adminCodeInput");
+        document.getElementById("loginErrorMsg").style.display = "none";
+        input.value = "";
+        modal.classList.add("open");
+        setTimeout(() => input.focus(), 50);
+      }
+    });
 
-        Ошибка загрузки: ${escapeHTML(error.message)}
+    document.getElementById("closeLoginModalBtn").addEventListener("click", () => {
+      document.getElementById("loginModal").classList.remove("open");
+    });
 
-      </div>
-
-    `;
-
-  }
-
-}
-
-// ======================================
-
-// 5. ВХОД АДМИНИСТРАТОРА
-
-// ======================================
-
-function adminLogin(message = "") {
-
-  app.innerHTML = `
-
-    <div class="container">
-
-      <div class="panel">
-
-        <h2>Вход автора 🔐</h2>
-
-        <label>Электронная почта</label>
-
-        <input id="email" type="email" placeholder="Почта администратора">
-
-        <label>Пароль</label>
-
-        <input id="password" type="password" placeholder="Пароль">
-
-        <button id="loginButton">Войти</button>
-
-        <div class="status" id="status">${escapeHTML(message)}</div>
-
-      </div>
-
-    </div>
-
-  `;
-
-  document.getElementById("loginButton").onclick = async () => {
-
-    const email = document.getElementById("email").value.trim();
-
-    const password = document.getElementById("password").value;
-
-    if (!email || !password) {
-
-      setStatus("Заполни почту и пароль.");
-
-      return;
-
+    function attemptLogin() {
+      const val = normalizeCode(document.getElementById("adminCodeInput").value);
+      if (val === ADMIN_CODE) {
+        isAdminUnlocked = true;
+        document.getElementById("loginModal").classList.remove("open");
+        resetDraftForm();
+        switchView("admin");
+        showToast("Вход выполнен");
+      } else {
+        document.getElementById("loginErrorMsg").style.display = "block";
+      }
     }
 
-    try {
+    document.getElementById("submitLoginBtn").addEventListener("click", attemptLogin);
+    document.getElementById("adminCodeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") attemptLogin();
+    });
 
-      setStatus("Выполняю вход...");
+    // Home catalog render
+    function renderHome() {
+      const container = document.getElementById("chaptersContainer");
+      document.getElementById("chapterCountLabel").textContent = chapters.length;
 
-      await signInWithEmailAndPassword(auth,email,password);
-
-      if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-
-        await signOut(auth);
-
-        setStatus("У этого аккаунта нет прав автора.");
-
+      if (chapters.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <div class="empty-icon">🌸</div>
+            <h2>Глав пока нет</h2>
+            <p>Каталог сейчас пуст. Вы можете добавить новые главы в разделе «Админка», нажав на кнопку с тремя точками (⋮) в правом верхнем углу.</p>
+          </div>
+        `;
         return;
-
       }
 
-      adminPanel();
-
-    } catch (error) {
-
-      setStatus("Ошибка входа: " + error.message);
-
-    }
-
-  };
-
-}
-
-// ======================================
-
-// 6. АДМИН-ПАНЕЛЬ
-
-// ======================================
-
-function adminPanel() {
-
-  if (!isAdmin()) {
-
-    adminLogin("Войди под аккаунтом администратора.");
-
-    return;
-
-  }
-
-  selectedFiles = [];
-
-  app.innerHTML = `
-
-    <div class="container">
-
-      <div class="panel">
-
-        <h2>Панель автора ♡</h2>
-
-        <p class="muted">
-
-          Ты вошёл как ${escapeHTML(currentUser.email)}
-
-        </p>
-
-        <hr>
-
-        <h3>Опубликовать главу</h3>
-
-        <label>Номер главы</label>
-
-        <input id="chapterNumber" type="number" min="1" step="1" placeholder="Например: 1">
-
-        <label>Название главы</label>
-
-        <input id="chapterTitle" type="text" maxlength="100" placeholder="Например: Знакомство">
-
-        <label>Описание главы</label>
-
-        <textarea id="chapterDescription" maxlength="1000" placeholder="Описание (необязательно)"></textarea>
-
-        <label>Изображения страниц (до ${MAX_PAGES})</label>
-
-        <input id="chapterImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-
-        <div id="fileInfo" class="muted"></div>
-
-        <div id="preview" class="preview"></div>
-
-        <button id="publishButton">Опубликовать главу</button>
-
-        <div id="status" class="status"></div>
-
-        <hr>
-
-        <button class="secondary" id="refreshButton">Обновить список глав</button>
-
-        <button class="secondary" id="logoutButton">Выйти</button>
-
-      </div>
-
-      <div class="panel">
-
-        <h3>Управление главами</h3>
-
-        <div id="adminChapters">Загрузка...</div>
-
-      </div>
-
-    </div>
-
-  `;
-
-  document.getElementById("chapterImages").onchange = event => {
-
-    selectedFiles = Array.from(event.target.files || []);
-
-    const info = document.getElementById("fileInfo");
-
-    const preview = document.getElementById("preview");
-
-    if (selectedFiles.length > MAX_PAGES) {
-
-      selectedFiles = selectedFiles.slice(0,MAX_PAGES);
-
-      info.textContent = "Выбраны первые " + MAX_PAGES + " изображений.";
-
-    } else {
-
-      info.textContent = "Выбрано страниц: " + selectedFiles.length;
-
-    }
-
-    preview.innerHTML = "";
-
-    selectedFiles.forEach(file => {
-
-      const img = document.createElement("img");
-
-      const url = URL.createObjectURL(file);
-
-      img.src = url;
-
-      img.onload = () => URL.revokeObjectURL(url);
-
-      preview.appendChild(img);
-
-    });
-
-  };
-
-  document.getElementById("publishButton").onclick = publishChapter;
-
-  document.getElementById("refreshButton").onclick = loadAdminChapters;
-
-  document.getElementById("logoutButton").onclick = async () => {
-
-    await signOut(auth);
-
-    location.hash = "#/";
-
-  };
-
-  loadAdminChapters();
-
-}
-
-// ======================================
-
-// 7. ПУБЛИКАЦИЯ ГЛАВЫ
-
-// ======================================
-
-async function publishChapter() {
-
-  if (busy || !isAdmin()) return;
-
-  const number = Number(
-
-    document.getElementById("chapterNumber").value
-
-  );
-
-  const title =
-
-    document.getElementById("chapterTitle").value.trim();
-
-  const description =
-
-    document.getElementById("chapterDescription").value.trim();
-
-  if (!Number.isInteger(number) || number < 1) {
-
-    setStatus("Укажи правильный номер главы.");
-
-    return;
-
-  }
-
-  if (!selectedFiles.length) {
-
-    setStatus("Сначала выбери изображения страниц.");
-
-    return;
-
-  }
-
-  if (selectedFiles.length > MAX_PAGES) {
-
-    setStatus("Максимум " + MAX_PAGES + " страниц.");
-
-    return;
-
-  }
-
-  if (selectedFiles.some(file =>
-
-    !["image/jpeg","image/png","image/webp"].includes(file.type)
-
-  )) {
-
-    setStatus("Используй изображения JPG, PNG или WEBP.");
-
-    return;
-
-  }
-
-  if (selectedFiles.some(file => file.size > 10 * 1024 * 1024)) {
-
-    setStatus("Каждое изображение должно быть меньше 10 МБ.");
-
-    return;
-
-  }
-
-  const id = String(number);
-
-  const uploadedPaths = [];
-
-  setBusy(true);
-
-  try {
-
-    setStatus("Проверяю главу...");
-
-    const oldSnapshot = await get(ref(db,"chapters/" + id));
-
-    if (oldSnapshot.exists()) {
-
-      throw new Error("Глава с таким номером уже существует. Удали её или выбери другой номер.");
-
-    }
-
-    const pageUrls = [];
-
-    for (let i = 0; i < selectedFiles.length; i++) {
-
-      const file = selectedFiles[i];
-
-      setStatus(
-
-        "Загрузка страницы " + (i + 1) +
-
-        " из " + selectedFiles.length + "..."
-
-      );
-
-      const path =
-
-        "chapters/" + id + "/" + (i + 1) + "_" +
-
-        Date.now() + "_" + file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-
-      const fileRef = storageRef(storage,path);
-
-      await uploadBytes(fileRef,file,{
-
-        contentType:file.type
-
+      const grid = document.createElement("div");
+      grid.className = "chapters-grid";
+
+      chapters.forEach((ch) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "chapter-card";
+        card.innerHTML = `
+          <div class="chapter-num">Глава ${ch.number}</div>
+          <div class="chapter-meta">${ch.pages.length} стр.</div>
+        `;
+        card.addEventListener("click", () => openReader(ch.id));
+        grid.appendChild(card);
       });
 
-      uploadedPaths.push(path);
-
-      const url = await getDownloadURL(fileRef);
-
-      pageUrls.push(url);
-
+      container.innerHTML = "";
+      container.appendChild(grid);
     }
 
-    setStatus("Сохраняю информацию о главе...");
+    // Manhwa Reader
+    function openReader(chapterId) {
+      const idx = chapters.findIndex((c) => c.id === chapterId);
+      if (idx === -1) return;
 
-    await set(ref(db,"chapters/" + id),{
+      currentChapterId = chapterId;
+      const ch = chapters[idx];
 
-      title:title || "Глава " + id,
+      document.getElementById("readerChapterTitle").textContent = `Глава ${ch.number}`;
+      document.getElementById("readerChapterSub").textContent = `${ch.pages.length} стр.`;
 
-      description:description,
+      const hasPrev = idx > 0;
+      const hasNext = idx < chapters.length - 1;
 
-      pages:pageUrls,
+      document.getElementById("prevChapTopBtn").disabled = !hasPrev;
+      document.getElementById("prevChapBotBtn").disabled = !hasPrev;
+      document.getElementById("nextChapTopBtn").disabled = !hasNext;
+      document.getElementById("nextChapBotBtn").disabled = !hasNext;
 
-      storagePaths:uploadedPaths,
+      const feed = document.getElementById("manhwaFeed");
+      feed.innerHTML = "";
 
-      createdAt:Date.now()
+      ch.pages.forEach((page, pageIndex) => {
+        const item = document.createElement("div");
+        item.className = "panel-item";
 
-    });
+        const img = document.createElement("img");
+        img.src = page.url;
+        img.alt = `Глава ${ch.number} — страница ${pageIndex + 1}`;
+        img.decoding = "async";
+        if (pageIndex > 2) img.loading = "lazy";
 
-    setStatus("Глава " + id + " успешно опубликована!");
+        img.onload = () => {
+          if (img.naturalWidth && img.naturalHeight) {
+            item.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+          }
+          img.classList.add("loaded");
+        };
 
-    selectedFiles = [];
+        if (img.complete) {
+          img.classList.add("loaded");
+        }
 
-    document.getElementById("chapterImages").value = "";
+        item.appendChild(img);
+        feed.appendChild(item);
 
-    document.getElementById("fileInfo").textContent = "";
+        // Short black divider line between images
+        if (pageIndex < ch.pages.length - 1) {
+          const divider = document.createElement("div");
+          divider.className = "panel-divider";
+          divider.innerHTML = `<div class="panel-divider-line"></div>`;
+          feed.appendChild(divider);
+        }
+      });
 
-    document.getElementById("preview").innerHTML = "";
+      switchView("reader");
+    }
 
-    document.getElementById("chapterNumber").value = "";
+    function navigateChapter(delta) {
+      const idx = chapters.findIndex((c) => c.id === currentChapterId);
+      if (idx === -1) return;
+      const next = chapters[idx + delta];
+      if (next) openReader(next.id);
+    }
 
-    document.getElementById("chapterTitle").value = "";
+    document.getElementById("backToHomeBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("prevChapTopBtn").addEventListener("click", () => navigateChapter(-1));
+    document.getElementById("nextChapTopBtn").addEventListener("click", () => navigateChapter(1));
+    document.getElementById("prevChapBotBtn").addEventListener("click", () => navigateChapter(-1));
+    document.getElementById("nextChapBotBtn").addEventListener("click", () => navigateChapter(1));
 
-    document.getElementById("chapterDescription").value = "";
+    // Smooth GPU scroll progress bar
+    let scrollTicking = false;
+    function updateScrollProgress() {
+      if (!readerView.classList.contains("active")) return;
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 1;
+      progressFill.style.transform = `scaleX(${ratio})`;
+    }
 
-    await loadAdminChapters();
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          updateScrollProgress();
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    }, { passive: true });
 
-  } catch (error) {
+    // Admin file handling (preserves exact selection order)
+    const uploadZone = document.getElementById("uploadZone");
+    const fileInput = document.getElementById("fileInput");
 
-    // Если публикация не завершилась, удаляем уже загруженные файлы.
+    uploadZone.addEventListener("click", () => fileInput.click());
 
-    for (const path of uploadedPaths) {
+    fileInput.addEventListener("change", (e) => {
+      const selected = Array.from(e.target.files || []);
+      if (!selected.length) return;
 
-      try {
-
-        await deleteObject(storageRef(storage,path));
-
-      } catch (cleanupError) {
-
-        console.error("Не удалось удалить временный файл:",cleanupError);
-
+      const availableSlots = MAX_PAGES - draftPages.length;
+      if (availableSlots <= 0) {
+        showToast("Достигнут лимит 1000 фото на главу");
+        fileInput.value = "";
+        return;
       }
 
-    }
-
-    setStatus("Ошибка публикации: " + error.message);
-
-  } finally {
-
-    setBusy(false);
-
-  }
-
-}
-
-// ======================================
-
-// 8. СПИСОК ГЛАВ В АДМИНКЕ
-
-// ======================================
-
-async function loadAdminChapters() {
-
-  if (!isAdmin()) return;
-
-  const box = document.getElementById("adminChapters");
-
-  if (!box) return;
-
-  box.textContent = "Загружаю...";
-
-  try {
-
-    const chapters = await getChapters();
-
-    const list = Object.entries(chapters)
-
-      .sort((a,b) => Number(a[0]) - Number(b[0]));
-
-    if (!list.length) {
-
-      box.textContent = "Глав пока нет.";
-
-      return;
-
-    }
-
-    box.innerHTML = list.map(([id,c]) => `
-
-      <div class="row">
-
-        <span>
-
-          <b>Глава ${escapeHTML(id)}</b><br>
-
-          <small class="muted">${escapeHTML(c.title || "")}</small>
-
-        </span>
-
-        <button class="danger" data-delete="${escapeHTML(id)}">
-
-          Удалить
-
-        </button>
-
-      </div>
-
-    `).join("");
-
-    box.querySelectorAll("[data-delete]").forEach(button => {
-
-      button.onclick = () => deleteChapter(button.dataset.delete);
-
-    });
-
-  } catch (error) {
-
-    box.textContent = "Ошибка: " + error.message;
-
-  }
-
-}
-
-// ======================================
-
-// 9. УДАЛЕНИЕ ГЛАВЫ И ИЗОБРАЖЕНИЙ
-
-// ======================================
-
-async function deleteChapter(id) {
-
-  if (busy || !isAdmin()) return;
-
-  const confirmed = confirm(
-
-    "Ты действительно хочешь удалить главу " + id + "?"
-
-  );
-
-  if (!confirmed) return;
-
-  setBusy(true);
-
-  try {
-
-    const snapshot = await get(ref(db,"chapters/" + id));
-
-    if (!snapshot.exists()) {
-
-      throw new Error("Глава уже удалена.");
-
-    }
-
-    const chapter = snapshot.val();
-
-    // Удаляем изображения из Firebase Storage.
-
-    for (const path of (chapter.storagePaths || [])) {
-
-      try {
-
-        await deleteObject(storageRef(storage,path));
-
-      } catch (error) {
-
-        console.warn("Не удалось удалить изображение:",path,error);
-
+      const slice = selected.slice(0, availableSlots);
+      for (let i = 0; i < slice.length; i++) {
+        const file = slice[i];
+        if (!file.type.startsWith("image/")) continue;
+        draftPages.push({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${i}`,
+          blob: file,
+          url: URL.createObjectURL(file)
+        });
       }
 
+      if (selected.length > availableSlots) {
+        showToast(`Добавлено ${slice.length} фото (максимум 1000)`);
+      }
+
+      fileInput.value = "";
+      renderDraftThumbs();
+    });
+
+    function renderDraftThumbs() {
+      const list = document.getElementById("draftThumbsList");
+      document.getElementById("draftCountLabel").textContent = draftPages.length;
+      list.innerHTML = "";
+
+      draftPages.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = "thumb-card";
+        card.innerHTML = `
+          <img src="${p.url}" alt="Страница ${idx + 1}" loading="lazy" />
+          <div class="thumb-controls">
+            <span class="thumb-idx">#${idx + 1}</span>
+            <div>
+              <button type="button" class="mini-btn" data-act="up" title="Вверх">↑</button>
+              <button type="button" class="mini-btn" data-act="down" title="Вниз">↓</button>
+              <button type="button" class="mini-btn" data-act="del" title="Удалить">✕</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('[data-act="up"]').addEventListener("click", () => {
+          if (idx === 0) return;
+          [draftPages[idx - 1], draftPages[idx]] = [draftPages[idx], draftPages[idx - 1]];
+          renderDraftThumbs();
+        });
+
+        card.querySelector('[data-act="down"]').addEventListener("click", () => {
+          if (idx === draftPages.length - 1) return;
+          [draftPages[idx + 1], draftPages[idx]] = [draftPages[idx], draftPages[idx + 1]];
+          renderDraftThumbs();
+        });
+
+        card.querySelector('[data-act="del"]').addEventListener("click", () => {
+          draftPages.splice(idx, 1);
+          renderDraftThumbs();
+        });
+
+        list.appendChild(card);
+      });
     }
 
-    // Удаляем запись главы из базы.
+    document.getElementById("clearDraftPagesBtn").addEventListener("click", () => {
+      draftPages = [];
+      renderDraftThumbs();
+    });
 
-    await remove(ref(db,"chapters/" + id));
-
-    setStatus("Глава " + id + " удалена.");
-
-    await loadAdminChapters();
-
-  } catch (error) {
-
-    setStatus("Ошибка удаления: " + error.message);
-
-  } finally {
-
-    setBusy(false);
-
-  }
-
-}
-
-// ======================================
-
-// 10. МАРШРУТИЗАЦИЯ
-
-// ======================================
-
-async function route() {
-
-  const hash = location.hash || "#/";
-
-  if (hash === "#/admin") {
-
-    if (isAdmin()) {
-
-      adminPanel();
-
-    } else {
-
-      adminLogin();
-
+    function resetDraftForm() {
+      editingChapterId = null;
+      draftPages = [];
+      const nextNum = chapters.length > 0 ? Math.max(...chapters.map((c) => c.number)) + 1 : 1;
+      document.getElementById("chapterNumberInput").value = nextNum;
+      document.getElementById("formHeading").textContent = "Добавить новую главу";
+      document.getElementById("saveChapterBtn").textContent = "Сохранить главу";
+      document.getElementById("cancelEditBtn").style.display = "none";
+      renderDraftThumbs();
     }
 
-    return;
+    document.getElementById("cancelEditBtn").addEventListener("click", resetDraftForm);
+    document.getElementById("exitAdminBtn").addEventListener("click", () => switchView("home"));
 
-  }
+    // Save chapter
+    document.getElementById("saveChapterBtn").addEventListener("click", async () => {
+      const numVal = parseInt(document.getElementById("chapterNumberInput").value, 10);
+      if (!numVal || numVal < 1) {
+        showToast("Укажите корректный номер главы");
+        return;
+      }
+      if (draftPages.length === 0) {
+        showToast("Добавьте хотя бы одну картинку");
+        return;
+      }
 
-  const match = hash.match(/^#\/(\d+)$/);
+      const duplicate = chapters.find((c) => c.number === numVal && c.id !== editingChapterId);
+      if (duplicate) {
+        showToast(`Глава ${numVal} уже существует`);
+        return;
+      }
 
-  if (match) {
+      const id = editingChapterId || `chap_${Date.now()}`;
+      const blobs = draftPages.map((p) => p.blob);
+      const chapterObj = {
+        id,
+        number: numVal,
+        createdAt: Date.now(),
+        pages: draftPages.map((p, idx) => ({
+          id: `${id}_${idx}`,
+          blob: p.blob,
+          url: p.url
+        }))
+      };
 
-    await readChapter(match[1]);
+      const existingIdx = chapters.findIndex((c) => c.id === id);
+      if (existingIdx !== -1) {
+        chapters[existingIdx] = chapterObj;
+      } else {
+        chapters.push(chapterObj);
+      }
+      chapters.sort((a, b) => a.number - b.number);
 
-    return;
+      await saveChapterToDB({
+        id: chapterObj.id,
+        number: chapterObj.number,
+        createdAt: chapterObj.createdAt,
+        blobs
+      });
 
-  }
+      showToast(`Глава ${numVal} сохранена`);
+      resetDraftForm();
+      renderAdminChapters();
+    });
 
-  await home();
+    function renderAdminChapters() {
+      const container = document.getElementById("adminChaptersList");
+      if (chapters.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:13.5px; margin:0;">Пока нет добавленных глав.</p>`;
+        return;
+      }
 
-}
+      container.innerHTML = "";
+      chapters.forEach((ch) => {
+        const row = document.createElement("div");
+        row.className = "admin-chapter-row";
+        row.innerHTML = `
+          <div>
+            <strong>Глава ${ch.number}</strong>
+            <span style="color:var(--text-muted); font-size:13px; margin-left:8px;">${ch.pages.length} стр.</span>
+          </div>
+          <div class="admin-actions">
+            <button type="button" class="btn" data-act="edit">Изменить</button>
+            <button type="button" class="btn btn-danger" data-act="delete">Удалить</button>
+          </div>
+        `;
 
-document.getElementById("homeButton").onclick = () => {
+        row.querySelector('[data-act="edit"]').addEventListener("click", () => {
+          editingChapterId = ch.id;
+          document.getElementById("chapterNumberInput").value = ch.number;
+          document.getElementById("formHeading").textContent = `Редактирование: Глава ${ch.number}`;
+          document.getElementById("saveChapterBtn").textContent = "Сохранить изменения";
+          document.getElementById("cancelEditBtn").style.display = "inline-flex";
+          draftPages = ch.pages.map((p) => ({ ...p }));
+          renderDraftThumbs();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
 
-  location.hash = "#/";
+        row.querySelector('[data-act="delete"]').addEventListener("click", async () => {
+          chapters = chapters.filter((item) => item.id !== ch.id);
+          if (editingChapterId === ch.id) resetDraftForm();
+          await deleteChapterFromDB(ch.id);
+          renderAdminChapters();
+          showToast(`Глава ${ch.number} удалена`);
+        });
 
-};
+        container.appendChild(row);
+      });
+    }
 
-window.addEventListener("hashchange",route);
-
-// ======================================
-
-// 11. СОСТОЯНИЕ АВТОРИЗАЦИИ
-
-// ======================================
-
-onAuthStateChanged(auth, user => {
-
-  currentUser = user;
-
-  if (user && !isAdmin()) {
-
-    signOut(auth);
-
-    return;
-
-  }
-
-  route();
-
-});
-
-</script>
-
+    // Init
+    (async function init() {
+      db = await openDB();
+      chapters = await loadChaptersFromDB();
+      renderHome();
+    })();
+  </script>
 </body>
-
 </html>
